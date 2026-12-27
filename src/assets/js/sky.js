@@ -24,6 +24,25 @@
   var ready = false, now = null;
   root.classList.add("js");
 
+  // Screens wider than the drawings get a copy of each on either side (see "wide screens" in
+  // causeway.css). Real copies, because the sky's colours don't reach inside an SVG <use>.
+  function widen() {
+    var wide = matchMedia("(min-width:2400px)");
+    function add() {
+      if (!wide.matches || document.querySelector(".wing")) return;
+      document.querySelectorAll(".rock,.brick,.seam svg").forEach(function (svg) {
+        ["west", "east"].forEach(function (side) {
+          var copy = svg.cloneNode(true);
+          copy.querySelectorAll("defs").forEach(function (d) { d.remove(); }); // the original's are shared
+          copy.classList.add("wing", side);
+          svg.after(copy);
+        });
+      });
+    }
+    add();
+    wide.addEventListener("change", add);
+  }
+
   // How high the sun is, in degrees, and whether it's past noon. Worked out here rather than
   // fetched, so day and night are right even when the forecast can't be reached.
   // Good to about a degree, which is plenty for choosing a colour.
@@ -106,6 +125,7 @@
       choose(i.value);
     }); });
     addEventListener("storage", function (e) { if (e.key === CHOICE) choose(e.newValue); });
+    widen();
     if (PREVIEW[asked]) return;
     look();
     setInterval(function () { if (!document.hidden) look(); }, FRESH);

@@ -42,8 +42,9 @@ figcaption{margin-top:14px;font-size:16px;line-height:1.45;color:var(--soft);max
 .skins:has([value=a]:checked) .va,.skins:has([value=b]:checked) .vb,.skins:has([value=c]:checked) .vc{display:block}
 .was-now{width:100%;max-width:760px;border-collapse:collapse;margin-top:28px}.was-now th,.was-now td{text-align:left;padding:14px 16px 14px 0;border-top:1px solid var(--line);vertical-align:top}.was-now thead th{border:0;color:var(--soft);font-weight:400;font-size:16px;padding-block:0 8px}.was-now tbody th{font-weight:400}.was-now td{color:var(--soft)}.was-now td:last-child{color:var(--ink);font-weight:600;padding-right:0}
 .nextcase{padding-block:clamp(28px,3vw,44px) clamp(48px,6vw,80px)}.nextcase h2{margin-top:6px}.nextcase h2 a{text-decoration-thickness:2px}
-/* the page ends at the shore: the homepage's stones, still, with the sea as a plain wash */
-.shore.end{overflow:hidden;background:linear-gradient(var(--sea1),var(--sea2) 40%)}
+/* the page ends at the shore: the homepage's stones and sea (sea.js), or a plain wash of sea without scripts */
+html:not(.js) .shore.end{background:linear-gradient(#0000 4px,var(--sea1) 4px,var(--sea2) 40%)}
+.sky-credit a{margin-right:14px}.sky-credit .hold{display:inline-block;width:auto;border:0;padding:4px 0;margin-right:14px;font-size:inherit;color:inherit}.sky-credit .hold[hidden]{display:none}
 .ground-foot{color:var(--ink-deep);--accent:var(--ink-deep);--focus:currentColor;background:var(--stone-face)}
 
 @media(max-width:960px){.story{grid-template-columns:minmax(0,1fr)}.toc{position:static;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}.toc ul{columns:2;column-gap:28px}.toc li{break-inside:avoid}.facts{grid-template-columns:1fr 1fr}}

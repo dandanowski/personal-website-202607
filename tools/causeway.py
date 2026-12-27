@@ -7,15 +7,20 @@ nothing to run when you build or edit pages. Needs Python 3, no packages:
 """
 import math, random
 HAZE='<svg class="haze" aria-hidden="true"><filter id="haze" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood/><feComposite in2="SourceAlpha" operator="in"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge></filter></svg>'
+LAP=50     # how far the drawing runs past its nominal 2400 each side, so neighbouring copies overlap
 SEED=117   # picked for an even spread, with a puddle and some lichen in view on a phone
 def shore2(W=2400,H=470,S=62,quiet=False,lego=False):
     """Columns as cooling cracks really make them: cells around scattered centres, so
-    most have six sides but some five or seven, and no two are the same size."""
-    rng=random.Random(11); tilt=.4; pts=[]; spot={}; foot=H+120
+    most have six sides but some five or seven, and no two are the same size.
+
+    The pattern repeats every 40 columns, so screens wider than the drawing can show copies of
+    it either side (sky.js adds them) without a visible join or a bigger page."""
+    rng=random.Random(11); tilt=.4; pts=[]; spot={}; home={}; foot=H+120
     for j in range(-2,8):
         for i in range(-2,int(W/S)+3):
             pts.append((S*(i+(j%2)/2)+rng.uniform(-.27,.27)*S,S*.866*j+rng.uniform(-.25,.25)*S))
             if (i,j)==(round((W/2+96)/S),0): pts[-1]=(S*i,0)   # the odd column out isn't nudged, so both grids share an origin
+            home[i,j]=pts[-1]
             spot[pts[-1]]=(S*(i+(j%2)/2),S*.866*j)   # where it stood before it was nudged, which is where its brick goes
     def clip(poly,mx,my,nx,ny):
         out=[]
@@ -24,19 +29,22 @@ def shore2(W=2400,H=470,S=62,quiet=False,lego=False):
             if (da<=0)!=(db<=0): t=da/(da-db); out.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t))
             if db<=0: out.append(b)
         return out
-    noise=lambda x,y: math.sin(x*.0061+1.1)+.8*math.sin(x*.0147+y*.02+.4)+.6*math.sin(x*.031-y*.03)
-    cells=[]
-    for (x,y) in pts:
-        if not(-S<x<W+S and -10<=y<=S*.866*4.4): continue
+    def cell(x,y,pts):
         q=[(x-S*2,y-S*2),(x+S*2,y-S*2),(x+S*2,y+S*2),(x-S*2,y+S*2)]
         for (u,v) in pts:
             if (u,v)!=(x,y) and abs(u-x)<S*2.6 and abs(v-y)<S*2.6: q=clip(q,(x+u)/2,(y+v)/2,u-x,v-y)
+        return q
+    noise=lambda x,y: math.sin(x*.0061+1.1)+.8*math.sin(x*.0147+y*.02+.4)+.6*math.sin(x*.031-y*.03)
+    def height(x,y):
         off=x-W/2; rise=max(0,off-640)*.6 if off>0 else max(0,-off-650)*.34
-        back=(S*.866*4-y)*.17
-        h=26+back+13*noise(x,y)+min(rise,210)+rng.uniform(-5,5)
+        return 26+(S*.866*4-y)*.17+13*noise(x,y)+min(rise,210)
+    cells=[]
+    for (x,y) in pts:
+        if not(-S<x<W+S and -10<=y<=S*.866*4.4): continue
+        h=height(x,y)+rng.uniform(-5,5)
         if rng.random()<.1: h-=rng.uniform(16,30)   # snapped off lower than its neighbours
-        cells.append((y,x,max(4,h),q))
-    out=[]; n=lambda v:f"{v:.1f}".rstrip("0").rstrip(".")
+        cells.append((y,x,max(4,h),cell(x,y,pts)))
+    n=lambda v:f"{v:.1f}".rstrip("0").rstrip(".")
     odd=min(cells,key=lambda c:abs(c[1]-W/2-96)+abs(c[0])*3) # back row, but near enough the middle to be on a phone's screen
     proud=max(c[2] for c in cells if abs(c[1]-odd[1])<S*1.6 and abs(c[0]-odd[0])<S*1.8)+12
     if quiet: proud=odd[2]   # inner pages: just stone, nothing to press
@@ -49,13 +57,9 @@ def shore2(W=2400,H=470,S=62,quiet=False,lego=False):
         if c is odd or hid>c[2]+4: continue   # only where it can be seen
         if u<.17: wet.add(c[:2])
         elif u<.27: grown[c[:2]]=side
-    for y,x,h,q in sorted(cells):
-        toy=(y,x)==(odd[0],odd[1]) and not quiet
-        if toy: # one brick and its studs show above the stones in front
-            h=max([own]+[c[2]-(c[0]-y)*tilt+S*tilt*.5 for c in cells if c[0]>y+5 and abs(c[1]-x)<S*.8])+9
-            out.append(f'<g class="toy"><use href="#b9" x="{n(x)}" y="{n(y*tilt+H-104-h)}"/></g>'); continue
+    def stone(y,x,h,q,rng):
         P=[(a,b*tilt+H-104-h) for a,b in q]; m=len(P); cx=sum(a for a,_ in P)/m; cy=sum(b for _,b in P)/m
-        if cy>H+30: continue
+        if cy>H+30: return
         g="<g>"; front=[]
         for k in range(m):
             a,b=q[k-1],q[k]; ex,ey=b[0]-a[0],b[1]-a[1]; L=math.hypot(ex,ey) or 1; nx,ny=ey/L,-ex/L
@@ -81,17 +85,44 @@ def shore2(W=2400,H=470,S=62,quiet=False,lego=False):
             for u,v,a,b in ((0,0,11,3.6),(-d*13,2.5,5,1.9),(d*3,-6,5,1.8)): g+=f'<path class="lichen" d="M{blob(rng,X+u,cy+v,a,b)}"/>'
             lip=max([A[1]+(B[1]-A[1])*(X-A[0])/(B[0]-A[0]) for A,B in front if A[0]<X<B[0]] or [cy+S*.2])
             g+=f'<path class="lichen lip" d="M{blob(rng,X,lip+5,5.5,5)}"/><path class="lichen lip" d="M{blob(rng,X-d*9,lip+3,2.6,3)}"/>'
-        out.append(g+"</g>")
+        return g+"</g>"
+    drawn=[]
+    for c in sorted(cells):
+        y,x,h,_=c
+        if c is odd and not quiet: # one brick and its studs show above the stones in front
+            h=max([own]+[c[2]-(c[0]-y)*tilt+S*tilt*.5 for c in cells if c[0]>y+5 and abs(c[1]-x)<S*.8])+9
+            g=f'<g class="toy"><use href="#b9" x="{n(x)}" y="{n(y*tilt+H-104-h)}"/></g>'
+            g+='<g class="spare">'+stone(y,x,own,c[3],random.Random(1))+"</g>"   # copies have a plain stone here
+        else: g=stone(*c,rng)
+        drawn.append((c,g))
+    # Make the ends meet: the last two columns each side are redrawn to fit against the far end,
+    # and repeated just past it. Everything between them is left exactly as it was.
+    COLS=40; near=(-2,-1,0,1,COLS-2,COLS-1,COLS,COLS+1); ids={p:k for k,p in home.items()}
+    def lap(i,j): x,y=home[i%COLS,j]; return x+i//COLS*COLS*S,y
+    ring=[lap(i,j) for j in range(-2,8) for i in range(-5,COLS+5)]; known={c[:2]:c[2] for c in cells}
+    middle=lambda c: 2<=ids[c[1],c[0]][0]<COLS-2
+    drawn=[d for d in drawn if middle(d[0])]; loose=[]
+    for j in range(-2,8):
+        for i in near:
+            x,y=lap(i,j); X,_=home[i%COLS,j]
+            if not -10<=y<=S*.866*4.4: continue
+            c=(y,x,known.get((y,X),max(4,height(X,y))),cell(x,y,ring)); loose.append((c,(y,X)))
+            spot[x,y]=(spot[X,y][0]+x-X,spot[X,y][1])
+            if (y,X) in wet: wet.add((y,x))
+            if (y,X) in grown: grown[y,x]=grown[y,X]
+            drawn.append((c,stone(*c,random.Random(f"{i%COLS},{j}"))))
+    out=[g for c,g in sorted(drawn,key=lambda d:d[0][:2]) if g]
+    ends=(middle,loose)
     fade="<defs>"+"".join(f'<linearGradient id="face-{k}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="{H-22}" y2="{foot-14}"><stop class="s{k}" offset="0"/><stop class="{"sx" if k=="j" else "sc"}" offset="1"/></linearGradient>' for k in "lrj")+"</defs>"
-    rock=f'<svg class="rock" viewBox="0 0 {W} {foot}" width="{W}" height="{foot}">{fade}{"".join(out)}</svg>'
-    if quiet: return f'{HAZE}<div class="shore end" aria-hidden="true">{bricks(cells,odd,spot,wet,grown,W,H,tilt,S,foot,key=False) if lego else rock}</div>'
-    return f'''{HAZE}<div class="shore" aria-hidden="true"><canvas class="sea"></canvas>{rock}{bricks(cells,odd,spot,wet,grown,W,H,tilt,S,foot)}</div>
+    rock=f'<svg class="rock" viewBox="{-LAP} 0 {W+2*LAP} {foot}" width="{W+2*LAP}" height="{foot}">{fade}{"".join(out)}</svg>'
+    if quiet: return f'{HAZE}<div class="shore end" aria-hidden="true"><canvas class="sea"></canvas>{bricks(cells,ends,odd,spot,wet,grown,W,H,tilt,S,foot,key=False) if lego else rock}</div>'
+    return f'''{HAZE}<div class="shore" aria-hidden="true"><canvas class="sea"></canvas>{rock}{bricks(cells,ends,odd,spot,wet,grown,W,H,tilt,S,foot)}</div>
 <div class="eggline"><button type="button" class="egg" id="egg" aria-pressed="false" aria-label="Rebuild the Causeway in bricks" style="left:calc(50% + {odd[1]-W/2:.0f}px);bottom:{foot-H+104+odd[2]-odd[0]*tilt:.0f}px"></button></div>'''
-def bricks(cells,odd,spot,wet,grown,W,H,tilt,S,foot,key=True):
+def bricks(cells,ends,odd,spot,wet,grown,W,H,tilt,S,foot,key=True):
     """The same columns in 2x2 round bricks. Packed as tightly as circles go, every one has six
     neighbours, which is the reason the real columns are hexagons. Sizes follow the real brick:
     16mm across, 9.6 tall, studs 4.8 across and 1.7 high, and a plate is a third of a brick."""
-    R=S/2; ry=R*tilt; up=(1-tilt**2)**.5; b=S*.6*up; plate=b/3; sr=S*.15; sy=sr*tilt; sh=S*.106*up; L=300
+    R=S/2; ry=R*tilt; up=(1-tilt**2)**.5; b=S*.6*up; plate=b/3; sr=S*.15; sy=sr*tilt; sh=S*.106*up; L=470   # long enough for the tallest to reach the ground
     n=lambda v:f"{v:.1f}".rstrip("0").rstrip(".")
     arc=lambda y:f"M-{n(R)} {n(y)}A{n(R)} {n(ry)} 0 0 0 {n(R)} {n(y)}"
     tube=lambda r,e,y0,y1:f"M-{n(r)} {n(y0)}V{n(y1)}A{n(r)} {n(e)} 0 0 0 {n(r)} {n(y1)}V{n(y0)}A{n(r)} {n(e)} 0 0 1-{n(r)} {n(y0)}z"
@@ -102,7 +133,7 @@ def bricks(cells,odd,spot,wet,grown,W,H,tilt,S,foot,key=True):
         q=S/4*.97; h=plate*.66; e=q*tilt; return f'<g class="b4" transform="translate({n(x)} {n(y)})"><path class="bb" d="{tube(q,e,-h,0)}"/><path fill="url(#round)" d="{tube(q,e,-h,0)}"/><ellipse class="bt be" cy="{n(-h)}" rx="{n(q)}" ry="{n(e)}"/>{stud(0,-h)}</g>'
     def top(l=-1): return f'<ellipse class="bt be" rx="{n(R)}" ry="{n(ry)}"/><path class="axle" d="M-6.5-1L6.5 1M1-2.9L-1 2.9"/>'+"".join(dot(x,y*tilt) if i==l else stud(x,y*tilt) for i,(x,y) in enumerate(at))
     def column(k,left,l=-1): # left: how many loose plates sit on top of the whole bricks
-        ys=[plate*(i+1) for i in range(left)]+[plate*left+b*(i+1) for i in range(9)]
+        ys=[plate*(i+1) for i in range(left)]+[plate*left+b*(i+1) for i in range(13)]
         return f'<g class="b{k}"><path class="bb" d="{tube(R,ry,0,L)}"/><path fill="url(#round)" d="{tube(R,ry,0,L)}"/><path class="bs" d="{"".join(arc(y) for y in ys)}"/><path class="bh" d="{"".join(arc(y+1.3) for y in ys)}"/>{top(l)}</g>'
     sym="".join(f'<symbol id="b{k}{p}" overflow="visible">{column(k,p)}</symbol>' for k in range(3) for p in range(3))
     sym+=f'<symbol id="b9" overflow="visible">{column(9,0)}</symbol>'
@@ -110,16 +141,18 @@ def bricks(cells,odd,spot,wet,grown,W,H,tilt,S,foot,key=True):
     sym+="".join(f'<symbol id="moss{k}" overflow="visible"><g class="b0">{top(k+1)}</g></symbol>' for k in (0,1)) # left or right stud
     rng=random.Random(4); out=[]
     ox,oy=spot[odd[1],odd[0]]
-    for c in cells: # one brick column for every stone one, squared up to the grid, its top on the nearest whole plate
+    middle,loose=ends; shade={}
+    for c in cells: shade[c[:2]]=None if key and c is odd else rng.choice([0,0,1,1,2])
+    for c,twin in [(c,c[:2]) for c in cells if middle(c)]+loose: # one brick column for every stone one, squared up to the grid, its top on the nearest whole plate
         X,Y=spot[c[1],c[0]]; X+=odd[1]-ox; Y+=odd[0]-oy
-        if key and c is odd: out.append((Y,X,f'<g class="toy">{keystone(X,Y*tilt+H-104-odd[2],foot,S,tilt)}</g>')); continue
+        if key and c is odd: out.append((Y,X,f'<g class="toy">{keystone(X,Y*tilt+H-104-odd[2],foot,S,tilt)}</g><g class="spare"><use href="#b0{max(1,round(odd[2]/plate))%3}" x="{n(X)}" y="{n(Y*tilt+H-104-max(1,round(odd[2]/plate))*plate)}"/></g>')); continue
         p=max(1,round((c[2]+(Y-c[0])*tilt)/plate))
         if key and abs(X-odd[1])<S*1.6 and abs(Y-odd[0])<S*1.8: p=min(p,int((odd[2]-12)/plate))   # the way back stays in view
-        at_=f'x="{n(X)}" y="{n(Y*tilt+H-104-p*plate)}"'; k=rng.choice([0,0,1,1,2]); g=f'<use href="#b{k}{p%3}" {at_}/>'
+        at_=f'x="{n(X)}" y="{n(Y*tilt+H-104-p*plate)}"'; k=shade.get(twin,0); g=f'<use href="#b{k}{p%3}" {at_}/>'
         if c[:2] in wet: g+=f'<use href="#pool" {at_}/>'
         elif c[:2] in grown: g=f'<use href="#b0{p%3}" {at_}/><use href="#moss{int(grown[c[:2]]>0)}" {at_}/>'
         out.append((Y,X,'<g class="col">'+g+"</g>"))
-    return f'<svg class="brick" viewBox="0 0 {W} {foot}" width="{W}" height="{foot}"><defs><linearGradient id="sink" x1="0" x2="0" y1="0" y2="1"><stop class="sc" offset="0" stop-opacity="0"/><stop class="sc" offset=".88"/></linearGradient><linearGradient id="round"><stop class="g0" offset="0"/><stop class="g1" offset=".3"/><stop class="g2" offset=".62"/><stop class="g3" offset="1"/></linearGradient>{sym}</defs>'+"".join(g for *_,g in sorted(out))+f'<path fill="url(#sink)" d="M0 {H+8}H{W}V{foot}H0z"/></svg>'
+    return f'<svg class="brick" viewBox="{-LAP} 0 {W+2*LAP} {foot}" width="{W+2*LAP}" height="{foot}"><defs><linearGradient id="sink" x1="0" x2="0" y1="0" y2="1"><stop class="sc" offset="0" stop-opacity="0"/><stop class="sc" offset=".88"/></linearGradient><linearGradient id="round"><stop class="g0" offset="0"/><stop class="g1" offset=".3"/><stop class="g2" offset=".62"/><stop class="g3" offset="1"/></linearGradient>{sym}</defs>'+"".join(g for *_,g in sorted(out))+f'<path fill="url(#sink)" d="M{-LAP} {H+8}H{W+LAP}V{foot}H{-LAP}z"/></svg>'
 def keystone(x,y,H,S,tilt):
     """The one real column left standing among the bricks: basalt, lichen and a tuft of sea thrift."""
     n=lambda v:f"{v:.1f}"; R=S*.56; rng=random.Random(3)

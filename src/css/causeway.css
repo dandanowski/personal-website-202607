@@ -61,7 +61,7 @@ h3{font-size:clamp(21px,2vw,27px);line-height:1.2;letter-spacing:-.015em;font-we
 [data-sky=rain]{--stone:#2c363c;--fl:66%;--fc:74%;--fr:70%;--ft:46%}[data-sky=snow]{--stone:#3a4854;--fl:64%;--fc:72%;--fr:68%}
 [data-sky=evening]{--stone:#4a2a22;--fl:88%;--fc:70%;--fr:44%;--ft:30%}[data-sky=storm]{--stone:#05080d;--fl:46%;--fc:68%;--fr:58%;--ft:4%}
 .shore{position:relative;z-index:-2;height:196px;margin-top:0;overflow-x:clip;overflow-y:visible;pointer-events:none}
-.shore svg{position:absolute;bottom:0;left:50%;margin-left:-1200px;max-width:none;mask-image:linear-gradient(#000 84%,transparent)}
+.shore svg{position:absolute;bottom:0;left:50%;margin-left:-1250px;max-width:none;mask-image:linear-gradient(#000 84%,transparent)}
 .shore .l{fill:color-mix(in oklab,var(--stone) var(--fl),var(--sky-low))}.shore .c{fill:color-mix(in oklab,var(--stone) var(--fc),var(--sky-low))}.shore .r{fill:color-mix(in oklab,var(--stone) var(--fr),var(--sky-low))}
 .shore .t{fill:color-mix(in oklab,var(--stone) var(--ft),var(--sky-low));stroke:color-mix(in oklab,var(--stone) 80%,var(--sky-low));stroke-width:.8;stroke-linejoin:round}
 .shore .j{fill:none;stroke:var(--stone);stroke-opacity:.45;stroke-width:1.2}
@@ -139,6 +139,17 @@ html .shore .rock .p,html[data-sky] .shore .rock .p,.brick .bs,.brick .bh{opacit
 html .shore .rock .lichen{opacity:.9}[data-sky=rain] .shore .rock .p{fill:color-mix(in oklab,#5fabd6 55%,var(--sky-low));--rock-detail:.8}html[data-sky=snow] .shore .rock .lichen:not(.lip){opacity:0}html[data-sky=storm] .shore .rock .lichen{opacity:.3}
 .seam .detail{opacity:var(--layer-detail)}
 .haze{position:absolute;width:0;height:0}
+
+/* ---- wide screens ----
+   The drawings are 2400 wide. Past that, sky.js adds a copy on either side: the stones
+   repeat every 2480 (40 columns), and the rock layers are mirrored. The copies have a
+   plain stone where the odd one out stands, as only the middle one is a button. */
+.spare,.wing .toy,.wing{display:none}.wing .spare{display:inline}
+@media(min-width:2400px){
+  .wing{display:block}
+  .shore .west{margin-left:-3730px}.shore .east{margin-left:1230px}
+  .seam .west{margin-left:-3599px;transform:scaleX(-1)}.seam .east{margin-left:1199px;transform:scaleX(-1)}
+}
 
 /* ---- the live site ---- */
 .top nav{margin-left:auto}

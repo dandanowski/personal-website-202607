@@ -61,7 +61,8 @@ Every page uses it. The old design's files (`base`, `case`, `post` and `lab` lay
 | File | What it does |
 | --- | --- |
 | `assets/js/sky.js` | Reads the live weather at the Giant's Causeway and picks a sky |
-| `assets/js/causeway.js` | Homepage only: falling weather, the sea, the switch to bricks |
+| `assets/js/sea.js` | The sea behind the stones, on every page |
+| `assets/js/causeway.js` | Homepage only: falling weather, the switch to bricks |
 | `css/causeway.css` | Colour tokens per sky, and the homepage |
 | `css/causeway-reading.css` | Every page except the homepage |
 | `layouts/causeway*.liquid` | Page frame, case study, post, and everything else (`-page`) |

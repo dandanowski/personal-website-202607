@@ -45,9 +45,11 @@
       var range=document.createRange();range.selectNodeContents(el);
       [].forEach.call(range.getClientRects(),function(r){if(r.width>2)shelter.push([r.left,r.top+scrollY,r.right,r.bottom+scrollY])});
     });
-    stones=[].map.call(shore.querySelectorAll(".t"),function(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+scrollY+r.height/2,r:r.width*.36,k:r.height*.36}}).filter(function(s){return s.x>-40&&s.x<W+40});
-    if("bricks" in document.documentElement.dataset)stones=[].map.call(shore.querySelectorAll(".brick .col>use:first-child"),function(el){return{x:+el.getAttribute("x")+W/2-1200,y:end-590+ +el.getAttribute("y")-5,r:20,k:8}}).filter(function(s){return s.x>-40&&s.x<W+40});
-    coastSize(d);
+    stones=[].map.call(shore.querySelectorAll(".rock:not(.wing) g:not(.spare)>.t"),function(el){var r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+scrollY+r.height/2,r:r.width*.36,k:r.height*.36}});
+    if("bricks" in document.documentElement.dataset)stones=[].map.call(shore.querySelectorAll(".brick:not(.wing) .col>use:first-child"),function(el){return{x:+el.getAttribute("x")+W/2-1200,y:end-590+ +el.getAttribute("y")-5,r:20,k:8}});
+    if(W>=2400)stones=stones.concat.apply(stones,[-2480,2480].map(function(by){return stones.map(function(s){return{x:s.x+by,y:s.y,r:s.r,k:s.k}})})); // the copies either side
+    stones=stones.filter(function(s){return s.x>-40&&s.x<W+40});
+    coastSize();
     var old=ledges;
     ledges=[].map.call(document.querySelectorAll(".read,.hero .btn"),function(el,i){
       var r=el.getBoundingClientRect(),n=Math.max(2,Math.round(r.width/4)),inset=el.className==="read"?0:7,L={el:el,x:r.left+inset,w:r.width-inset*2,y:r.top+scrollY,deep:el.className==="read"?0:r.height,h:new Float32Array(n)};
@@ -57,51 +59,21 @@
 
   /* The coast: sea and spray are drawn behind the stone, gulls in the air above.
      All of it obeys the same shelter rule as the rain. */
-  var sea=document.querySelector(".sea"),q=sea.getContext("2d"),seaTop=0,skyline=0,SH=580,spray=[],gulls=[],nextWave=1.5;
+  // The sea itself is in sea.js, shared with the other pages.
+  var seaTop=0,skyline=0,gulls=[],ink="",sea=Sea(document.querySelector(".sea"),{open:function(x,y){return open(x,y+seaTop)},wind:wind,sun:true});
   function hue(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
-  function coastSize(d){
-    var b=shore.getBoundingClientRect();seaTop=b.bottom+scrollY-SH;skyline=b.top+scrollY+4;
-    sea.width=W*d;sea.height=SH*d;q.setTransform(d,0,0,d,0,0);
-    coastSize.c=[hue("--sea1"),hue("--sea2"),hue("--ink")];
+  function coastSize(){
+    var b=shore.getBoundingClientRect();seaTop=b.bottom+scrollY-Sea.HEIGHT;skyline=seaTop+Sea.LINE;
+    sea.size(W,sky,amount,blocky());ink=hue("--ink");
     var n={clear:3,evening:2,rain:0,snow:1,storm:0,dull:2,night:0}[sky]*(amount==="fuller"?2:1);if(W<700)n=Math.min(n,1);
     gulls=[];for(var i=0;i<n;i++)gulls.push({x:rnd(.5,1)*W,y:rnd(.12,.42)*skyline,s:rnd(7,13),p:rnd(0,6),f:0,v:rnd(14,26)});
   }
-  function breaker(){ // a swell meets the rock
-    var k={clear:.5,evening:.55,rain:.75,snow:.55,storm:1.15,dull:.6,night:.5}[sky]*(amount==="fuller"?1.25:1),x=rnd(.04,.96)*W,n=Math.round(170*k),i;
-    for(i=0;i<n;i++){var u=rnd(-1,1);spray.push({x:x+u*46*k,y:skyline+rnd(46,64),vx:u*74+rnd(-16,16),vy:-rnd(110,300)*Math.sqrt(k)*(1.1-Math.abs(u)*.7),r:.6+1.9*Math.pow(Math.random(),2),life:1,d:rnd(.5,.85)})}
-    for(i=0;i<7;i++)spray.push({x:x+rnd(-62,62)*k,y:skyline+rnd(24,50),vx:rnd(-12,12),vy:-rnd(26,64)*k,r:rnd(22,44)*k,life:1,d:.45,mist:true});
-    nextWave=t+{clear:rnd(7,12),evening:rnd(8,13),rain:rnd(4,8),snow:rnd(8,13),storm:rnd(1.8,3.8),dull:rnd(6,10),night:rnd(8,13)}[sky]/(amount==="fuller"?1.6:1);
-  }
   function coastStep(dt){
-    if(t>nextWave)breaker();
-    var w=wind()*.3;
-    spray=spray.filter(function(p){p.vy+=(p.mist?14:380)*dt;p.vx+=(w-p.vx)*(p.mist?.6:.35)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;return(p.life-=dt*p.d)>0&&p.y<skyline+80});
+    sea.step(dt);
     gulls.forEach(function(b){b.p+=dt;b.x-=b.v*dt;b.y+=Math.sin(b.p*.5)*4*dt;b.f=Math.sin(b.p*.37+b.s)>.45?Math.sin(b.p*7):Math.max(-.2,b.f-dt);if(b.x<-40){b.x=W+40;b.y=rnd(.12,.42)*skyline}});
   }
-  function coastDraw(){
-    q.clearRect(0,0,W,SH);if(!coastSize.c)return;if(blocky())return seaBlocks();
-    var y=skyline-seaTop,f=q.createLinearGradient(0,y,0,SH),i,j,rough={clear:.5,evening:.35,rain:.8,snow:.5,storm:1.5,dull:.6,night:.4}[sky];
-    f.addColorStop(0,coastSize.c[0]);f.addColorStop(.4,coastSize.c[1]);f.addColorStop(1,coastSize.c[1]);q.fillStyle=f;q.fillRect(0,y,W,SH-y);
-    q.lineCap="round";
-    for(i=0;i<9;i++){ // swell: closer together, finer and slower towards the horizon
-      var ly=y+3+Math.pow(i,1.55)*3.4,gap=70+i*34,len=16+i*9,n=Math.ceil(W/gap)+2,drift=(t*(3+i*2.2)*(1+rough))%gap;
-      q.lineWidth=.8+i*.16;q.strokeStyle="rgba(255,255,255,"+(dark()?.16:.3)+")";q.beginPath();
-      for(j=-1;j<n;j++){var o=Math.sin(j*12.9+i*78.2)*.5+.5,x=j*gap+o*gap*.8-drift,b=Math.sin(t*.9+j+i)*rough;q.moveTo(x,ly+b);q.quadraticCurveTo(x+len*o*.5,ly+b-1.4*rough,x+len*(.4+o),ly+b)}
-      q.stroke();
-    }
-    if(sky==="evening"&&W>=760){ // the sun's road on the water
-      var sx=W*.8;for(i=0;i<16;i++){var gy=y+2+i*3.6,wd=(7+i*4.2)*(.7+.3*Math.sin(t*1.3+i*2.1));q.fillStyle="rgba(255,243,210,"+(.75-i*.035)+")";q.fillRect(sx-wd+Math.sin(t*.8+i)*3,gy,wd*2,1.6)}
-    }
-    if(amount==="still")return;
-    var rgb=dark()?"190,208,230":"255,255,255";
-    spray.forEach(function(p){
-      var a=open(p.x,p.y)*Math.min(1,p.life*1.6);if(a<.02)return;var py=p.y-seaTop;
-      if(p.mist){var m=q.createRadialGradient(p.x,py,0,p.x,py,p.r);m.addColorStop(0,"rgba("+rgb+","+(a*.16).toFixed(3)+")");m.addColorStop(1,"rgba("+rgb+",0)");q.fillStyle=m;q.fillRect(p.x-p.r,py-p.r,p.r*2,p.r*2);return}
-      q.fillStyle="rgba("+rgb+","+(a*.9).toFixed(2)+")";q.beginPath();q.arc(p.x,py,p.r,0,6.2832);q.fill();
-    });
-  }
   function drawGulls(){
-    if(!coastSize.c)return;g.strokeStyle=coastSize.c[2];g.lineCap="round";
+    if(!ink)return;g.strokeStyle=ink;g.lineCap="round";
     gulls.forEach(function(b){var a=open(b.x,b.y)*.75;if(a<.03)return;g.globalAlpha=a;g.lineWidth=b.s*.15;var up=b.s*(.34+.3*b.f);g.beginPath();g.moveTo(b.x-b.s,b.y-up*.5);g.quadraticCurveTo(b.x-b.s*.5,b.y-up*1.5,b.x,b.y);g.quadraticCurveTo(b.x+b.s*.5,b.y-up*1.5,b.x+b.s,b.y-up*.5);g.stroke()});g.globalAlpha=1;
   }
 
@@ -124,10 +96,10 @@
   function drawBlocks(){
     var full=amount==="fuller",i,b,o;
     if(sky==="clear"){
-      var glow=Math.max(300,W*.24); // morning sun: rings of blocks that thin out beside the words
+      var glow=Math.min(Math.max(300,W*.24),skyline); // morning sun: rings of blocks that thin out beside the words
       for(var gx=0;gx<glow;gx+=24)for(var gy=0;gy<glow;gy+=24){var far=Math.hypot(gx+12,gy+12)/glow;if(far>1)continue;o=Math.ceil(open(gx+12,gy+12)*3)/3*[.7,.48,.28,.14][Math.floor(far*4)];if(o){g.fillStyle="rgba(255,250,224,"+o.toFixed(2)+")";g.fillRect(gx,gy,24,24)}}
       var span=W+900;
-      [[.62,.13,1],[.98,.42,.75],[.3,.8,.75]].slice(0,full?3:2).forEach(function(q){blockCloud(((q[0]*span-t*7*q[2])%span+span)%span-300,q[1]*H,snap(24*q[2]*(W<760?.65:1)))});
+      [[.62,.13,1],[.98,.42,.75],[.3,.8,.75]].slice(0,full?3:2).forEach(function(q){blockCloud(((q[0]*span-t*7*q[2])%span+span)%span-300,Math.min(q[1]*H,skyline-110),snap(24*q[2]*(W<760?.65:1)))});
     }
     if(sky==="evening"){
       var h=hero.querySelector("h1").getBoundingClientRect(),small=W<760,sx=W*(small?.88:.8),sy=small?h.bottom+scrollY-24:H*.27,u=small?6:12,R=small?26:60;
@@ -145,20 +117,9 @@
       g.fillStyle="#fff";bits.forEach(function(b){o=open(b.x,b.y);if(o<.05)return;g.globalAlpha=o*(.6+.4*b.z);sq(g,b.x,b.y,b.z>.72?6:b.z>.25?3:2)});marks.forEach(function(m){g.globalAlpha=open(m.x,m.y);sq(g,m.x,m.y)});g.globalAlpha=1;
       ledges.forEach(function(L){steps(g,L.h,L.x,L.w,L.y+1)});
     }
-    if(!coastSize.c)return;g.fillStyle=coastSize.c[2];
+    if(!ink)return;g.fillStyle=ink;
     gulls.forEach(function(b){var a=open(b.x,b.y)*.75;if(a<.05)return;g.globalAlpha=a;var d=b.f>.35?-1:b.f<-.5?1:0,x=snap(b.x),y=snap(b.y);
       g.fillRect(x-1.5,y,3,3);[-1,1].forEach(function(e){g.fillRect(x-1.5+e*3,y-3,3,3);g.fillRect(x-1.5+e*6,y-3+d*3,3,3);g.fillRect(x-1.5+e*9,y+d*3,3,3)})});g.globalAlpha=1;
-  }
-  function seaBlocks(){
-    var y=snap(skyline-seaTop),i,j,n,rough={clear:.5,evening:.35,rain:.8,snow:.5,storm:1.5,dull:.6,night:.4}[sky];
-    for(i=0;i<7;i++){q.fillStyle=coastSize.c[0];q.globalAlpha=1;q.fillRect(0,y+i*18,W,i===6?SH:18);q.fillStyle=coastSize.c[1];q.globalAlpha=i/6;q.fillRect(0,y+i*18,W,i===6?SH:18)}q.globalAlpha=1;
-    q.fillStyle="rgba(255,255,255,"+(dark()?.16:.32)+")";
-    for(i=0;i<8;i++){var ly=y+3+snap(Math.pow(i,1.5)*3.6),gap=78+i*36,shift=(t*(3+i*2.2)*(1+rough))%gap;n=Math.ceil(W/gap)+2;
-      for(j=-1;j<n;j++){var o=Math.sin(j*12.9+i*78.2)*.5+.5,x=snap(j*gap+o*gap*.8-shift),len=snap(15+i*6+o*18),up=Math.sin(t*.9+j+i)*rough>.35?3:0;q.fillRect(x,ly,len,3);if(up)q.fillRect(x+snap(len*.3),ly-3,snap(len*.4),3)}}
-    if(sky==="evening"&&W>=760){var sx=snap(W*.8);for(i=0;i<9;i++){var wd=snap((8+i*7)*(.75+.25*Math.sin(t*1.3+i*2.1)),6);q.fillStyle="rgba(255,243,210,"+(.75-i*.06)+")";q.fillRect(sx-wd,y+3+i*6,wd*2,3)}}
-    if(amount==="still")return;
-    var rgb=dark()?"190,208,230":"255,255,255";
-    spray.forEach(function(p){if(p.mist)return;var a=open(p.x,p.y)*Math.min(1,p.life*1.6);if(a<.05)return;q.fillStyle="rgba("+rgb+","+(a*.9).toFixed(2)+")";sq(q,p.x,p.y-seaTop,p.r>1.5?6:3)});
   }
   function open(x,y){ // 0 beside a line of text, 1 in clear air
     var near=1e9,i,s;
@@ -222,13 +183,13 @@
     var f=ctx.createLinearGradient(0,y-13,0,y);f.addColorStop(0,"#fff");f.addColorStop(1,"#b9cadb");ctx.fillStyle=f;ctx.fill();
   }
   function draw(){
-    g.clearRect(0,0,W,H);coastDraw();
+    g.clearRect(0,0,W,H);sea.draw();
     if(amount==="still")return;if(blocky())return drawBlocks();
     var full=amount==="fuller",i,b,o;
     if(sky==="clear"){
-      soft(-40,-60,Math.max(420,W*.42),"255,250,224",.75); // morning sun, just out of view
+      soft(-40,-60,Math.min(Math.max(420,W*.42),skyline+60),"255,250,224",.75); // morning sun, just out of view. It and the clouds stay above the stones, however wide the screen
       var span=W+900,k=full?1:.72;
-      [[.62,.24,1.05],[.98,.5,.8],[.3,.86,.7]].slice(0,full?3:2).forEach(function(q){cloud(((q[0]*span-t*7*q[2])%span+span)%span-300,q[1]*H,q[2]*k,.42)});
+      [[.62,.24,1.05],[.98,.5,.8],[.3,.86,.7]].slice(0,full?3:2).forEach(function(q){cloud(((q[0]*span-t*7*q[2])%span+span)%span-300,Math.min(q[1]*H,skyline-160*q[2]*k),q[2]*k,.42)});
     }
     if(sky==="evening"){
       var sx=W*(W<760?.88:.8),h=hero.querySelector("h1").getBoundingClientRect(),sy=W<760?h.bottom+scrollY-24:H*.27,r=W<760?26:58;
@@ -328,7 +289,7 @@
   function frame(now){raf=0;var dt=Math.min(.05,(now-last)/1000||0);last=now;step(dt);draw();run()}
   function run(){if(!raf&&seen&&moving()){raf=requestAnimationFrame(frame)}}
   function reset(){
-    settleDust();bits=[];marks=[];rings=[];spray=[];gust=0;nextWave=t+1.5;measure();
+    settleDust();bits=[];marks=[];rings=[];gust=0;sea.calm();measure();
     if(amount!=="still"&&falls()){for(var n=want();bits.length<n;)bits.push(make(true));if(sky==="snow")ledges.forEach(function(L){for(var i=0;i<L.h.length;i++)L.h[i]=calm?7:4})}
     if(calm)bits=[]; // reduced motion: the light and what has settled, nothing mid-air
     hold.hidden=calm||amount==="still";draw();dress();run();
