@@ -125,8 +125,11 @@
     return clamp((near-5)/(amount==="fuller"?26:48),0,1)*clamp((H-y)/120,0,1);
   }
   function wind(){return (sky==="storm"?-300:sky==="rain"?-55:sky==="evening"?-16:-10)-gust}
+  function upwind(){ // how far past the right edge to start, so what's blown left still reaches the rocks on that side
+    return Math.max(W*.3,sky==="rain"||sky==="storm"?-wind()*H/(sky==="storm"?650:520):0);
+  }
   function make(any){
-    var b={x:rnd(-.05,1.3)*W,y:any?rnd(-60,H):rnd(-80,-10),z:Math.random(),p:rnd(0,6.3),a:rnd(0,6.3)};
+    var b={x:rnd(-.05*W,W+upwind()),y:any?rnd(-60,H):rnd(-80,-10),z:Math.random(),p:rnd(0,6.3),a:rnd(0,6.3)};
     if(sky==="snow"){b.v=rnd(26,62)*(.6+b.z*.7);b.r=1.1+b.z*2.5}
     else if(sky==="evening"){b.v=rnd(34,60);b.r=rnd(7,12);b.c=LEAF[Math.floor(Math.random()*4)]}
     else b.v=rnd(520,820)*(sky==="storm"?1.25:1);
@@ -135,7 +138,7 @@
   function want(){
     if(!falls())return 0;
     var k=W*Math.min(H,1000)/1.2e6*(amount==="fuller"?2.6:1);
-    return Math.round(k*({rain:120,storm:130,snow:120,evening:9}[sky]));
+    return Math.round(k*(1.05*W+upwind())/(1.35*W)*({rain:120,storm:130,snow:120,evening:9}[sky]));
   }
   function settle(L,x,k){var i=Math.floor((x-L.x)/L.w*L.h.length),top=amount==="fuller"?13:8;for(var d=-3;d<=3;d++)if(L.h[i+d]!==undefined)L.h[i+d]=Math.min(top,L.h[i+d]+k*Math.exp(-d*d/4))}
   function step(dt){
@@ -156,6 +159,7 @@
       if(!gone&&!(b.free>0))for(j=0;j<ledges.length;j++){
         L=ledges[j];
         if(b.x<L.x||b.x>L.x+L.w||y0>L.y||b.y<L.y)continue;
+        if(sky!=="evening"&&Math.random()<.9*L.w/W)continue; // on a phone the panel is as wide as the page: let most of it by, or none reaches the rocks
         if(sky==="evening"){b.on=L;b.y=L.y-2;b.rest=rnd(9,22);b.a=(Math.random()<.5?1.35:-1.35)+rnd(-.2,.2)}
         else{if(sky==="snow")settle(L,b.x,b.r*1.3);else for(var q=0;q<3;q++)marks.push({x:b.x,y:L.y-1,vx:rnd(-55,55),vy:rnd(-110,-40),life:rnd(.16,.32)});gone=true}
         break;
