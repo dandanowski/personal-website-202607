@@ -25,6 +25,11 @@ next:
   label: "back to the work"
   title: "See all case studies"
   url: "/#work"
+results: # from the plan's summary cards
+  - { label: "App designer, days over Q1", was: "7.8", now: "0" }
+  - { label: "Dealer designer, days over Q1", was: "8.5", now: "0" }
+  - { label: "Web designer, days over Q1", was: "19.5", now: "2.4" }
+outcome: "What the plan showed without AI, then with today's Claude skills. The savings are first guesses, not measurements."
 toc:
   - { id: "brief", label: "In brief" }
   - { id: "problem", label: "The problem" }

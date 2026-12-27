@@ -26,6 +26,7 @@ next:
   label: "next case — product craft"
   title: "Northwest Vipers — website redesign"
   url: "/work/northwest-vipers-website/"
+outcome: "The token architecture and pipeline shipped, with the pipeline built in under two weeks. Dark mode didn't ship during my contract, and was handed over on the roadmap."
 toc:
   - { id: "console", label: "One component set, two themes" }
   - { id: "problem", label: "The problem" }

@@ -43,6 +43,8 @@ plain HTML: one `<section class="part" id="…"><h2>…</h2> … </section>` per
 - `group`: `ds` for the main work list, `craft` for the second one. `order` sets the position.
 - `card`: how it appears in lists. `card.image` is its picture; `metric` is for `ds` only.
 - `results`: optional headline numbers. Add `was` to show a before and after.
+- `outcome`: optional. How it ended, in a sentence or two, for work without headline numbers. With `results`, it's a
+  note on the numbers.
 - `devOnly: true`: only on the local dev server, and left out of every list on the live site.
 - Layouts to reuse: `cols c2` / `cols c3`, `side`, `flow`, `beds`, `was-now`, `browser`, `blockquote`.
 

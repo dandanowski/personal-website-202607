@@ -25,6 +25,7 @@ next:
   label: "next case"
   title: "Cazoo — planning Product Design's Q1 2027"
   url: "/work/cazoo-q1-planning/"
+outcome: "Three surfaces designed as one connected model. The designs weren't shipped."
 toc:
   - { id: "model", label: "Flat to nested" }
   - { id: "problem", label: "The problem" }
