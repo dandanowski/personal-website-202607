@@ -65,7 +65,7 @@ h3{font-size:var(--font-size-heading-sm);line-height:var(--line-height-subheadin
 .contact .wrap{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:center;padding-block:clamp(56px,8vw,104px)}
 .face{width:240px;height:240px;object-fit:cover;object-position:50% 12%;border-radius:50%;box-shadow:var(--shadow-raised)}
 .contact p{margin-top:16px}.contact .cta{margin-top:26px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:28px}.foot ul{display:flex;flex-wrap:wrap;gap:0 22px}.foot a{display:inline-block;padding:4px 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:28px}.foot>p:first-child{padding:4px 0}.foot nav{margin-right:auto}.foot ul{display:flex;flex-wrap:wrap;gap:0 22px}.foot a{display:inline-block;padding:4px 0}
 /* Stone is mixed from the sky too, and lit from the same side as the shadows. */
 :root,[data-sky]{--color-stone:#343d43;--fl:50%;--fc:68%;--fr:86%;--ft:36%}
 [data-sky=rain]{--color-stone:#2c363c;--fl:66%;--fc:74%;--fr:70%;--ft:46%}[data-sky=snow]{--color-stone:#3a4854;--fl:64%;--fc:72%;--fr:68%}

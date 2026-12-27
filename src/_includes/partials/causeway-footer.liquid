@@ -1,4 +1,8 @@
 <footer class="wrap foot"><p>© {{ site.year }} {{ site.name }}</p>
+  <nav aria-label="More of this site"><ul>
+    <li><a href="/tags/"{% if page.url contains "/tags/" %} aria-current="true"{% endif %}>Topics</a></li>
+    <li><a href="/about/style-guide/"{% if page.url == "/about/style-guide/" %} aria-current="page"{% endif %}>Style guide</a></li>
+  </ul></nav>
   <ul>
     <li><a href="{{ site.linkedin }}">LinkedIn</a></li>
     <li><a href="https://bsky.app/profile/dandanowski.bsky.social">Bluesky</a></li>
