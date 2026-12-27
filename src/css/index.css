@@ -1485,6 +1485,11 @@ aside.rail .rel a:hover {
     content: "after";
     color: var(--accent);
   }
+  /* Not every table compares before/after: a cell can name its own
+     column with data-label, which wins over the default tag. */
+  .otable .r [data-label]::before {
+    content: attr(data-label);
+  }
   .pipe .flow {
     flex-direction: column;
     align-items: stretch;

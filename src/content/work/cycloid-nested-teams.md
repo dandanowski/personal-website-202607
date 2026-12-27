@@ -21,9 +21,9 @@ card:
   blurb: "Designed a nested team hierarchy with inherited, role-based permissions when an EU contract broke the flat model — scoping a complex problem into three shippable surfaces and flagging assumptions early."
   role: "Senior Product Designer"
 next:
-  label: "back to the work"
-  title: "See all case studies"
-  url: "/#work"
+  label: "next case"
+  title: "Cazoo — planning Product Design's Q1 2027"
+  url: "/work/cazoo-q1-planning/"
 ---
 {% include "partials/bf-permissions.liquid" %}
 
