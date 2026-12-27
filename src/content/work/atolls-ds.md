@@ -1,5 +1,5 @@
 ---
-layout: layouts/case.liquid
+layout: layouts/causeway-case.liquid
 tags: case
 group: ds
 order: 1
@@ -19,6 +19,7 @@ meta:
     }
   - { label: "PERIOD", value: "Mar 2022 – May 2025" }
 card:
+  image: "/uploads/atolls-component-library.png"
   n: "01"
   kicker: "multi-brand design system · governance"
   title: "One token architecture across 60+ brands"
@@ -29,52 +30,23 @@ next:
   label: "next case — 02"
   title: "Unifying 150+ products across five tech stacks"
   url: "/work/aveva-ds/"
+results: # the change, headline first
+  - { label: "Brands supported", was: "20", now: "60+" }
+  - { label: "Product suite coverage", was: "~20%", now: "100%" }
+  - { label: "To onboard a new brand", was: "2 weeks", now: "2 days" }
+toc:
+  - { id: "problem", label: "The problem" }
+  - { id: "tokens", label: "Token architecture" }
+  - { id: "skins", label: "One layout, sixty brand skins" }
+  - { id: "pipeline", label: "Automated pipeline" }
+  - { id: "governance", label: "Governance" }
+  - { id: "outcome", label: "Outcome" }
+  - { id: "shows", label: "What this demonstrates" }
 ---
-
-<div class="case-sec"><div class="si">01 / the problem</div><div class="case-body" style="max-width:none">
-<div style="max-width:64ch"><p>Three structural problems made scaling impossible without fixing the foundations first.</p></div>
-<div class="trio"><div><div class="n">01</div><h4>Flat token model</h4><p>A single tier of primitives meant one brand change had knock-on effects elsewhere. Teams hard-coded values to cope.</p></div><div><div class="n">02</div><h4>Manual handoff</h4><p>Engineers copied brand colours and type specs by hand from Figma. Decisions were missed; rework was routine.</p></div><div><div class="n">03</div><h4>No component / pattern boundary</h4><p>All UI routed through the DS before product teams could use it — a bottleneck that owned decisions belonging to product.</p></div></div>
-</div></div>
-
-<div class="case-sec"><div class="si">02 / token architecture</div><div class="case-body" style="max-width:none">
-<div style="max-width:64ch"><p>I evolved the model from a single tier of primitives to a three-tier hierarchy. The semantic layer was the key change — separating what a value <em>is</em> from what it <em>does</em>, so components could be themed independently without side-effects.</p></div>
-<div class="pipe"><div class="nl" style="font-family:var(--mono);font-size:11.5px;color:var(--mute);letter-spacing:0.06em;margin-bottom:18px">DEFAULT THEME + DELTA OVERRIDE MODEL</div><div class="flow"><div class="node hot"><div class="nv">Default theme</div><div class="nl" style="margin-top:5px;margin-bottom:0">full set of token values</div></div><span class="arr">+</span><div class="node"><div class="nv">brand-a.delta</div></div><div class="node"><div class="nv">brand-b.delta</div></div><div class="node"><div class="nv" style="color:var(--mute)">… ×60</div></div></div><div class="note">each brand declares only what differs — a delta, not a full re-declaration</div></div>
-</div></div>
-
-{% include "partials/bf-atolls.liquid" %}
-
-<div class="case-sec"><div class="si">03 / automated pipeline</div><div class="case-body" style="max-width:none">
-<div style="max-width:64ch"><p>I replaced the copy-paste handoff with an automated pipeline. Engineers stopped copying values from Figma; design changes propagated automatically, and silent drift was eliminated.</p></div>
-<div class="pipe"><div class="flow"><div class="node"><div class="nl">FIGMA</div><div class="nv">TokensStudio</div></div><span class="arr">&rarr;</span><div class="node"><div class="nl">W3C DTCG</div><div class="nv">JSON in git</div></div><span class="arr">&rarr;</span><div class="node hot"><div class="nl">TRANSFORM</div><div class="nv">StyleDictionary</div></div><span class="arr">&rarr;</span><div class="node"><div class="nl">OUTPUT</div><div class="nv">Figma Variables · CSS</div></div></div></div>
-<figure style="margin:26px 0 28px">
-  <div style="border:1px solid var(--line2);border-radius:8px;overflow:hidden">
-    <img src="/uploads/atolls-token-pipeline.png" alt="Atolls token build pipeline — PICO, team and brand tiers translated through Style Dictionary to CSS Variables, Flutter and the style guide" style="display:block;width:100%">
-  </div>
-  <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mute);letter-spacing:0.02em;margin-top:11px;line-height:1.5">The full build, mapped — PICO through team and brand tiers, translated and published to CSS Variables, Flutter and the style guide.</figcaption>
-</figure>
-<div style="max-width:64ch;display:flex;gap:16px;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:6px;padding:18px 22px"><div style="font-family:var(--mono);font-size:clamp(22px,3vw,32px);font-weight:600;color:var(--accent);white-space:nowrap">2 wks → 2 days</div><div style="font-size:14px;color:var(--mute);line-height:1.5">Brand onboarding time, before and after the pipeline.</div></div>
-</div></div>
-
-<div class="case-sec"><div class="si">04 / governance</div><div class="case-body" style="max-width:none">
-<div style="max-width:64ch"><p>The harder problem wasn't components — it was keeping the system coherent across sixty client configurations and three years. I redefined what belonged in the shared system at all.</p></div>
-<div class="demos"><div><div class="a" style="color:var(--accent)">OWNED BY DS</div><h4 style="font-size:18px;font-weight:600;margin:6px 0 9px">Components</h4><p>Universal UI any user might meet anywhere — buttons, inputs, dialogs. Built to one standard, versioned centrally.</p></div><div><div class="a" style="color:var(--accent)">OWNED BY PRODUCT</div><h4 style="font-size:18px;font-weight:600;margin:6px 0 9px">Patterns</h4><p>Product-specific compositions carrying business logic. Teams iterate freely; proven patterns can be promoted into the library — earned, not assumed.</p></div></div>
-<div class="rgrid-2" style="margin:24px 0 28px">
-  <figure style="margin:0">
-    <div style="aspect-ratio:1954/1930;border:1px solid var(--line2);border-radius:8px;overflow:hidden">
-      <img src="/uploads/atolls-component-library.png" alt="Atolls component library sticker sheet — buttons, dialogs, tabs, accordions, forms, pagination" style="display:block;width:100%;height:100%;object-fit:cover">
-    </div>
-    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mute);letter-spacing:0.02em;margin-top:11px;line-height:1.5">Components — owned by DS. Universal UI, one standard, versioned centrally.</figcaption>
-  </figure>
-  <figure style="margin:0">
-    <div style="aspect-ratio:1954/1930;border:1px solid var(--line2);border-radius:8px;overflow:hidden">
-      <img src="/uploads/atolls-product-pattern.png" alt="A real product page built from Atolls components — a discount code listing page" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top">
-    </div>
-    <figcaption style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--mute);letter-spacing:0.02em;margin-top:11px;line-height:1.5">Patterns — owned by product. A product-specific composition, built from those components.</figcaption>
-  </figure>
-</div>
-<div style="max-width:64ch"><p class="muted">Adoption was led through contribution models, standing design reviews across product teams, and documentation written for designers new to the conventions — not mandates. The same governance model that handled 20% at the start handled 100% at scale, with no central bottleneck.</p></div>
-</div></div>
-
-<div class="case-sec"><div class="si">05 / outcome</div><div class="case-body" style="max-width:none"><div class="otable"><div class="h"><div></div><div>BEFORE</div><div class="acc">AFTER</div></div><div class="r"><div class="lbl">Brands supported</div><div class="b">20</div><div class="a">60+</div></div><div class="r"><div class="lbl">Product suite coverage</div><div class="b">~20%</div><div class="a">100%</div></div><div class="r"><div class="lbl">Onboard a new brand</div><div class="b">~2 weeks</div><div class="a">~2 days</div></div><div class="r"><div class="lbl">DS bottleneck</div><div class="b">all UI via DS</div><div class="a">patterns owned by product</div></div></div></div></div>
-
-<div class="case-sec demos-sec" style="border-bottom:0"><div class="si">what this<br>demonstrates</div><div class="case-body" style="max-width:none"><div class="demos"><div><div class="a">&rarr;</div><p>Diagnosing structural problems and redesigning foundations without discarding prior work.</p></div><div><div class="a">&rarr;</div><p>Token depth: three tiers plus a default/override multi-brand model.</p></div><div><div class="a">&rarr;</div><p>Governance thinking: redefining what belongs in a shared system to remove org bottlenecks.</p></div><div><div class="a">&rarr;</div><p>Adoption leadership: onboarding teams through contribution and review, not mandates.</p></div></div></div></div>
+<section class="part" id="problem"><h2>The problem</h2><p>Three structural problems made scaling impossible without fixing the foundations first.</p><ul class="cols c3"><li><h3>Flat token model</h3><p>A single tier of primitives meant one brand change had knock-on effects elsewhere. Teams hard-coded values to cope.</p></li><li><h3>Manual handoff</h3><p>Engineers copied brand colours and type specs by hand from Figma. Decisions were missed; rework was routine.</p></li><li><h3>No component / pattern boundary</h3><p>All UI routed through the DS before product teams could use it — a bottleneck that owned decisions belonging to product.</p></li></ul></section>
+<section class="part" id="tokens"><h2>Token architecture</h2><p>I evolved the model from a single tier of primitives to a three-tier hierarchy. The semantic layer was the key change — separating what a value <em>is</em> from what it <em>does</em>, so components could be themed independently without side-effects.</p><figure><ul class="beds"><li>Default theme <span>full set of token values</span></li><li>brand-a.delta <span>only what differs</span></li><li>brand-b.delta <span>only what differs</span></li><li>… ×60</li></ul><figcaption>Each brand declares only what differs — a delta, not a full re-declaration.</figcaption></figure></section>
+<section class="part" id="skins"><h2>One layout, sixty brand skins</h2><p>The retailer landing page was the layout every client shipped. White-labelling it meant colour, type, corner radius, button shape and even header layout had to vary per brand — while the components underneath stayed identical.</p><div class="skins"><fieldset class="pick"><legend>Change the brand</legend><label><input type="radio" name="skin" value="a" checked>Brand A</label><label><input type="radio" name="skin" value="b">Brand B</label><label><input type="radio" name="skin" value="c">Brand C</label></fieldset><div class="shop" role="img" aria-label="A simplified retailer landing page: a header with search, and two voucher cards. Its colours, type, corners, buttons and header layout follow the chosen brand."><div class="bar">Retailer<i></i></div><ul><li><b>20%<br>off</b><span>Voucher title and what you save</span><em>Get code</em></li><li><b>15%<br>off</b><span>A second voucher, same component</span><em>Get code</em></li></ul></div><div class="delta"><h3>What this brand changes</h3><table><tbody><tr><th scope="row">Colour</th><td><span class="v va">Blue</span><span class="v vb">Green</span><span class="v vc">Warm red</span></td></tr><tr><th scope="row">Type</th><td><span class="v va">Sans</span><span class="v vb">Serif</span><span class="v vc">Mono</span></td></tr><tr><th scope="row">Card corners</th><td><span class="v va">3px</span><span class="v vb">13px</span><span class="v vc">7px</span></td></tr><tr><th scope="row">Buttons</th><td><span class="v va">Square</span><span class="v vb">Pill</span><span class="v vc">Rounded</span></td></tr><tr><th scope="row">Header</th><td><span class="v va">Logo left</span><span class="v vb">Stacked</span><span class="v vc">Logo right</span></td></tr></tbody></table></div></div><p>Same components, three token sets. Brand expression lives entirely in the token layer, so a new brand is a delta file, not a fork of the layout.</p></section>
+<section class="part" id="pipeline"><h2>Automated pipeline</h2><p>I replaced the copy-paste handoff with an automated pipeline. Engineers stopped copying values from Figma; design changes propagated automatically, and silent drift was eliminated. Onboarding a brand went from 2 weeks to 2 days.</p><ol class="flow"><li><span>Figma</span>TokensStudio</li><li><span>W3C DTCG</span>JSON in git</li><li><span>Transform</span>StyleDictionary</li><li><span>Output</span>Figma Variables, CSS</li></ol><figure><a href="/uploads/atolls-token-pipeline.png"><img src="/uploads/atolls-token-pipeline-2200.png" width="2200" height="1801" loading="lazy" alt="Atolls token build pipeline: PICO, team and brand tiers translated through Style Dictionary to CSS Variables, Flutter and the style guide. Opens full size."></a><figcaption>The full build, mapped — PICO through team and brand tiers, translated and published to CSS Variables, Flutter and the style guide. Select the diagram to open it full size.</figcaption></figure></section>
+<section class="part" id="governance"><h2>Governance</h2><p>The harder problem wasn’t components — it was keeping the system coherent across sixty client configurations and three years. I redefined what belonged in the shared system at all.</p><div class="cols c2 pairs"><div><h3>Components</h3><p class="own">Owned by the design system</p><p>Universal UI any user might meet anywhere — buttons, inputs, dialogs. Built to one standard, versioned centrally.</p></div><div><h3>Patterns</h3><p class="own">Owned by product</p><p>Product-specific compositions carrying business logic. Teams iterate freely; proven patterns can be promoted into the library — earned, not assumed.</p></div><figure><img src="/uploads/atolls-component-library.png" width="1942" height="1928" loading="lazy" alt="Atolls component library sticker sheet: buttons, dialogs, tabs, accordions, forms, pagination"></figure><figure><img src="/uploads/atolls-product-pattern-top.png" width="1440" height="1430" loading="lazy" alt="A real product page built from Atolls components: a discount code listing page"></figure></div><p>Adoption was led through contribution models, standing design reviews across product teams, and documentation written for designers new to the conventions — not mandates. The same governance model that handled 20% at the start handled 100% at scale, with no central bottleneck.</p></section>
+<section class="part" id="outcome"><h2>Outcome</h2><table class="was-now"><thead><tr><th scope="col"><span class="vh">Measure</span></th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><th scope="row">Brands supported</th><td>20</td><td>60+</td></tr><tr><th scope="row">Product suite coverage</th><td>~20%</td><td>100%</td></tr><tr><th scope="row">Onboard a new brand</th><td>~2 weeks</td><td>~2 days</td></tr><tr><th scope="row">DS bottleneck</th><td>All UI via DS</td><td>Patterns owned by product</td></tr></tbody></table></section>
+<section class="part" id="shows"><h2>What this demonstrates</h2><ul class="cols c2"><li>Diagnosing structural problems and redesigning foundations without discarding prior work.</li><li>Token depth: three tiers plus a default/override multi-brand model.</li><li>Governance thinking: redefining what belongs in a shared system to remove org bottlenecks.</li><li>Adoption leadership: onboarding teams through contribution and review, not mandates.</li></ul></section>

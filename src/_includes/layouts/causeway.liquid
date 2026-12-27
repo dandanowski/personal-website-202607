@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB" data-sky="clear" data-stone="layers" data-weather="fuller">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · {{ site.name }}</title>
+  {% assign about = description | default: lede | default: subtitle %}{% if about %}<meta name="description" content="{{ about | escape }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="/assets/js/sky.js"></script>
+  <link rel="stylesheet" href="/css/causeway.css">
+  {% if reading_page %}<link rel="stylesheet" href="/css/causeway-reading.css">{% else %}<script src="/assets/js/causeway.js" defer></script>{% endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% include "partials/causeway-header.liquid" %}
+<main id="main">
+{{ content }}
+</main>
+{% if reading_page %}<div class="ground-foot">{% else %}<div class="layer chk">{% endif %}{% include "partials/causeway-footer.liquid" %}</div>
+</body>
+</html>

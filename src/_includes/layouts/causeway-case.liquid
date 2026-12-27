@@ -1,0 +1,17 @@
+---
+layout: layouts/causeway.liquid
+reading_page: true
+---
+<div class="wrap">
+<p class="crumb"><a href="/work/">All work</a></p>
+<header class="head"><h1>{{ title }}</h1>
+<p class="lede">{{ lede }}</p>
+{% if topics %}<ul class="topics" aria-label="Topics">{% for t in topics %}<li><a href="/tags/{{ t }}/">#{{ t }}</a></li>{% endfor %}</ul>{% endif %}
+{% if results %}<dl class="gains">{% for r in results %}<div><dt>{{ r.label }}</dt><dd>{% if r.was %}<span class="was">{{ r.was }} to</span> {% endif %}{{ r.now }}</dd></div>{% endfor %}</dl>{% endif %}
+<dl class="facts">{% for m in meta %}<div><dt>{{ m.label | capitalize }}</dt><dd>{{ m.value | replace: " · ", ", " }}</dd></div>{% endfor %}</dl></header>
+<div class="story"><nav class="toc" aria-labelledby="toch"><h2 id="toch">On this page</h2><ul>{% for s in toc %}<li><a href="#{{ s.id }}">{{ s.label }}</a></li>{% endfor %}</ul></nav>
+<article>
+{{ content }}
+</article></div></div>
+{% include "partials/causeway/end.liquid" %}
+<div class="ground-foot"><section class="wrap nextcase"><p>Next case study</p><h2><a href="{{ next.url }}">{{ next.title }}</a></h2><p class="cta"><a class="btn" href="mailto:{{ site.email }}">Get in touch</a></p></section></div>

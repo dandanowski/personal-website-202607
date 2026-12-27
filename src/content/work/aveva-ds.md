@@ -15,6 +15,7 @@ meta:
   - { label: "FOUNDATION", value: "Material Design v2 · design tokens · Azure DevOps · SAFe", mono: "mono" }
   - { label: "PERIOD", value: "2015 – Feb 2022" }
 card:
+  image: "/uploads/aveva-ds-control-room-extensions.png"
   n: "02"
   kicker: "enterprise design system · programme"
   title: "Unifying 150+ products across five tech stacks"

@@ -15,6 +15,7 @@ meta:
   - { label: "STACK", value: "Figma Variables · StyleDictionary · VueJS · Histoire · Claude", mono: "mono" }
   - { label: "PERIOD", value: "Oct 2025 – Apr 2026" }
 card:
+  image: "/uploads/cycloid-ds-color-tokens-recovered.png"
   n: "03"
   kicker: "design system · ai-assisted pipeline"
   title: "Machine-readable token architecture & an AI sync pipeline"
