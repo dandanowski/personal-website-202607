@@ -84,4 +84,5 @@ Every page uses it. The old design's files (`base`, `case`, `post` and `lab` lay
 
 ## Notes
 
-- Font: Hanken Grotesk, loaded from Google Fonts in `causeway.liquid`. Code uses the system mono font.
+- Fonts: Besley for page titles, large headings and headline numbers, Hanken Grotesk for the rest. Both load from
+  Google Fonts in `causeway.liquid`. Code uses the system mono font.

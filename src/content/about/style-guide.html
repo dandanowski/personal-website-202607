@@ -21,12 +21,12 @@ skies:
   - { id: storm, name: Storm }
 # Names and purposes live here. Values never do: assets/js/style-guide.js reads them from the stylesheet.
 # `on` lists the backgrounds a text colour is used on, for measuring its contrast.
-# Each size with the line height, letter spacing and weight it's used with.
+# Each size with the line height, letter spacing and weight it's used with. `family` only where it isn't the body font.
 type:
-  - { size: display, line: tight, spacing: display, weight: strong, use: "The home page's opening line", say: "Causeway" }
-  - { size: title, line: tight, spacing: display, weight: strong, use: "The title of every other page", say: "Columns" }
-  - { size: heading-lg, line: heading, spacing: heading, weight: strong, use: "Sections of the home page, and the line that closes every other page", say: "Forty thousand columns" }
-  - { size: heading-md, line: heading, spacing: heading, weight: strong, use: "Sections of a case study or post, and headline numbers", say: "Lava cools from the outside in" }
+  - { size: display, family: heading, line: tight, spacing: display, weight: strong, use: "The home page's opening line", say: "Causeway" }
+  - { size: title, family: heading, line: tight, spacing: display, weight: strong, use: "The title of every other page", say: "Columns" }
+  - { size: heading-lg, family: heading, line: heading, spacing: heading, weight: strong, use: "Sections of the home page, and the line that closes every other page", say: "Forty thousand columns" }
+  - { size: heading-md, family: heading, line: heading, spacing: heading, weight: strong, use: "Sections of a case study or post, and headline numbers", say: "Lava cools from the outside in" }
   - { size: heading-sm, line: subheading, spacing: subheading, weight: strong, use: "Titles in a list, and headings within a section", say: "Most have six sides, some have five or seven" }
   - { size: heading-xs, line: subheading, spacing: subheading, weight: strong, use: "Headings in columns and diagrams", say: "The worn tops hold the rain" }
   - { size: intro, line: compact, weight: regular, use: "The line under a page title. In the strong weight, quotes and opening paragraphs", say: "As the lava cooled it shrank, and the cracks met at the angles that shared out the strain." }
@@ -34,7 +34,8 @@ type:
   - { size: body, line: body, weight: regular, use: "Everything else", say: "Cracks started at the surface and worked down as the heat left, so each column is a record of cooling from the top." }
   - { size: small, line: compact, weight: regular, use: "Captions, labels and dates. Nothing on the site goes smaller, except code inside it", say: "County Antrim, about 60 million years old" }
 settings:
-  - { name: font-family-body, use: "Everything but code", css: "font-family", say: "Hanken Grotesk, Aa Bb Cc 0123456789" }
+  - { name: font-family-heading, use: "Page titles, large headings and headline numbers", css: "font-family", say: "Besley, Aa Bb Cc 0123456789" }
+  - { name: font-family-body, use: "Everything else, small headings included", css: "font-family", say: "Hanken Grotesk, Aa Bb Cc 0123456789" }
   - { name: font-family-code, use: "Code and token names, in whatever the reader's system provides", css: "font-family", say: "color-bg-page" }
   - { name: font-size-code, use: "Code, sized to the text around it", css: "font-size", say: "color-bg-page", code: true }
   - { name: font-weight-regular, use: "Running text", css: "font-weight", say: "Basalt, laterite, chalk" }
@@ -86,9 +87,9 @@ layers:
 <div class="tokens">
 <noscript><p>The samples are live, but their values need JavaScript. They're all in <a href="/css/causeway.css">the stylesheet</a>.</p></noscript>
 <section id="type" class="part"><h2>Type sizes</h2><p>Larger sizes grow with the window, between the two numbers given.</p>
-<ul class="type">{% for t in type %}<li><p class="say" style="font-size:var(--font-size-{{ t.size }});line-height:var(--line-height-{{ t.line }});font-weight:var(--font-weight-{{ t.weight }}){% if t.spacing %};letter-spacing:var(--letter-spacing-{{ t.spacing }}){% endif %}">{{ t.say }}</p>
+<ul class="type">{% for t in type %}<li><p class="say" style="{% if t.family %}font-family:var(--font-family-{{ t.family }});{% endif %}font-size:var(--font-size-{{ t.size }});line-height:var(--line-height-{{ t.line }});font-weight:var(--font-weight-{{ t.weight }}){% if t.spacing %};letter-spacing:var(--letter-spacing-{{ t.spacing }}){% endif %}">{{ t.say }}</p>
 <div><h3><code>font-size-{{ t.size }}</code></h3><p>{{ t.use }}</p></div>
-<p class="with"><span data-size="font-size-{{ t.size }}"></span><code>line-height-{{ t.line }}</code>{% if t.spacing %}<code>letter-spacing-{{ t.spacing }}</code>{% endif %}<code>font-weight-{{ t.weight }}</code></p></li>
+<p class="with"><span data-size="font-size-{{ t.size }}"></span>{% if t.family %}<code>font-family-{{ t.family }}</code>{% endif %}<code>line-height-{{ t.line }}</code>{% if t.spacing %}<code>letter-spacing-{{ t.spacing }}</code>{% endif %}<code>font-weight-{{ t.weight }}</code></p></li>
 {% endfor %}</ul></section>
 <section id="settings" class="part"><h2>Type settings</h2>
 <ul class="rows">{% for t in settings %}<li><div><h3><code>{{ t.name }}</code></h3><p>{{ t.use }}</p></div>
