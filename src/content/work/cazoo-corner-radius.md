@@ -16,6 +16,7 @@ meta:
   - { label: "TIMEFRAME", value: "4–17 Dec 2026 · decided 16 Dec" }
   - { label: "TOOLS", value: "Figma variables · Claude", mono: "mono" }
 card:
+  image: "/uploads/cazoo-radius-card.png"
   n: "04"
   kicker: "design system · visual foundations · decision-making"
   title: "Cazoo — one corner-radius rule for three products"
@@ -26,6 +27,10 @@ next:
   label: "next case"
   title: "Cazoo — planning Product Design's Q1 2027"
   url: "/work/cazoo-q1-planning/"
+results:
+  - { label: "Products on one scale", now: "3" }
+  - { label: "Rule for choosing a radius", now: "1" }
+  - { label: "From brief to decision", now: "Under 2 weeks" }
 toc:
   - { id: "brief", label: "In brief" }
   - { id: "problem", label: "The problem" }
@@ -60,8 +65,8 @@ toc:
 <li><strong>One scale for the website and the app,</strong> not one each.</li>
 <li><strong>Focus where radius shows most:</strong> the vehicle card and its photos, and the controls.</li>
 </ul>
-<!-- TODO image: T1 options strip, whole section. Save as /uploads/cazoo-radius-rows.png -->
-<figure><img src="/uploads/cazoo-radius-rows.png" loading="lazy" alt="Rows of the same search results and vehicle pages, one row per corner radius option, from today's live code to the pill-for-interactive options"><figcaption>The exploration page: the same screens once per option. Each row is a mode of one set of radius variables.</figcaption></figure>
+<p>Here are six of the options on the same search results. Only the corners change.</p>
+<div class="cols c2 plain"><figure><h3>Today's website</h3><img src="/uploads/cazoo-radius-live.png" width="944" height="540" loading="lazy" alt="Filter chips and fields have slightly rounded corners, and the car card has very round ones."></figure><figure><h3>B: Crisp</h3><img src="/uploads/cazoo-radius-b.png" width="944" height="540" loading="lazy" alt="Chips, fields, photos and the save button are all nearly square."></figure><figure><h3>C: Balanced</h3><img src="/uploads/cazoo-radius-c.png" width="944" height="540" loading="lazy" alt="Filter chips are pills, with slightly rounded fields and photos."></figure><figure><h3>D: Soft</h3><img src="/uploads/cazoo-radius-d.png" width="944" height="540" loading="lazy" alt="Filter chips are pills, with rounder fields and photos."></figure><figure><h3>E: Pill for controls, 12 for the rest</h3><img src="/uploads/cazoo-radius-e.png" width="944" height="540" loading="lazy" alt="Search, filter chips and the sort control are pills, and the photos have rounded corners."></figure><figure><h3>E3: Pill for controls, 4 for the rest</h3><img src="/uploads/cazoo-radius-e3.png" width="944" height="540" loading="lazy" alt="Search, filter chips and the sort control are pills, and the photos are nearly square."></figure></div>
 </section>
 <section class="part" id="options"><h2>From crisp to soft, then a split</h2>
 <p>The first options were a straight scale: the library as it was, then crisp, balanced and soft. The one that caught on was different. Option E made only interactive elements pills, and kept everything else on a smaller radius. Checkboxes got their own role so they could stay square.</p>
@@ -73,11 +78,9 @@ toc:
 <p><strong>Adding the dealer product.</strong> Then I noticed the dealer product was missing from the comparison. I added its stock list and pricing screens, and a mode for what its code does today.</p>
 <p><strong>E4 to E5.</strong> The dealer product designer had built a prototype for the next version of their product. It took a different line on dense screens: larger cards and dialogs, pill tags and badges. I added it as E5, and the next day moved the decision to E5.</p>
 <table class="was-now wide"><thead><tr><th scope="col">Role</th><th scope="col">E4, 15 Dec</th><th scope="col">E5, decided 16 Dec</th></tr></thead><tbody><tr><th scope="row">Buttons, chips</th><td>pill</td><td>pill</td></tr><tr><th scope="row">Tags, badges</th><td>4</td><td>pill</td></tr><tr><th scope="row">Text fields, dropdowns</th><td>8</td><td>8</td></tr><tr><th scope="row">Photos</th><td>4</td><td>8</td></tr><tr><th scope="row">Cards, panels, tiles</th><td>4</td><td>12</td></tr><tr><th scope="row">Dialogs</th><td>4</td><td>24</td></tr><tr><th scope="row">Checkboxes</th><td>6</td><td>6</td></tr></tbody></table>
-<!-- TODO check E4's tag/badge, photo and dialog values against mode 450:0 before publishing; the notes only say "4 static". -->
 <p>Along the way came a small rule that I added to the Button component: no button is ever narrower than it is tall. A one-digit page number in pagination becomes a near-circle, not a sliver.</p>
 <p>Changing my own decision twice in two days showed the team that a decision here could still move on evidence.</p>
-<!-- TODO image: Dealer Centre stock list, E4 next to E5. Save as /uploads/cazoo-radius-e4-e5.png -->
-<figure><img src="/uploads/cazoo-radius-e4-e5.png" loading="lazy" alt="The same website, app and dealer product screens in today's code, option E4 and option E5"><figcaption>The decision board: website, app and dealer product screens in today's code, E4 and E5.</figcaption></figure>
+<div class="cols c2 plain"><figure><h3>E4, 15 December</h3><img src="/uploads/cazoo-radius-dealer-e4.png" width="448" height="440" loading="lazy" alt="Dealer stock list with pill buttons, a nearly square card and nearly square tags."><figcaption>Tags and cards at 4.</figcaption></figure><figure><h3>E5, decided 16 December</h3><img src="/uploads/cazoo-radius-dealer-e5.png" width="448" height="440" loading="lazy" alt="The same stock list with pill buttons, a rounded card and pill tags."><figcaption>Pill tags, and cards at 12. In both, the pink dashes mark a part the library didn't have yet.</figcaption></figure></div>
 </section>
 <section class="part" id="deciding"><h2>Decide, then let people object</h2>
 <p>Our component review used to run on votes, and a single “hold” could stall an item. In December we changed how it works. Each item now starts as my decision, with a one-line reason. It becomes agreed after five working days, unless someone objects and I haven't answered.</p>
@@ -86,7 +89,7 @@ toc:
 <li><strong>An objection needs a note:</strong> what breaks, and what to do instead.</li>
 <li><strong>I answer every objection in writing.</strong> I either change the decision, which starts a new round on that change only, or keep it and say why. An answer is enough; consensus isn't needed.</li>
 </ul>
-<p>Moving from E4 to E5 restarted the window, as it should. <!-- TODO update when the window closes on 23 Dec: agreed, or what the objections were and how I answered them. --></p>
+<p>Moving from E4 to E5 restarted the window, as it should. <!-- TODO update after 4 Jan 2027, when the team is back: agreed, or what the objections were and how I answered them. --></p>
 </section>
 <section class="part" id="rule"><h2>Radius follows what an element does, not where it sits</h2>
 <p>A table of values answers “what radius is a card?”. It doesn't answer the question designers actually hit: the search box in the header, or a sort control in a toolbar. They can look like either a button or a field.</p>
@@ -98,8 +101,7 @@ toc:
 <p>The app's header search opens a search screen, so it's a pill. The field on that search screen, where you type, is 8. The same choice can be a pill button with a chevron in a toolbar, and an 8 dropdown in an edit form.</p>
 <p>Each example has a “do” and a “don't” on the same screen. Applying it changed three things in existing designs: the website's header search went from pill to 8, and the website's “Sort by” and the dealer stock list's “Show 20” went from 8 to pill buttons.</p>
 <p>When I showed the team, the rule matched what they had been saying in conversation without naming it. That was the best sign it was right: it described a judgement they already made.</p>
-<!-- TODO image: Context rule row 1, search in a header. Save as /uploads/cazoo-radius-rule.png -->
-<figure><img src="/uploads/cazoo-radius-rule.png" loading="lazy" alt="Do and don't: the app's header search trigger as a pill and the search screen's text field at 8, then the same screens with the radii swapped, marked wrong"><figcaption>One of the rule's examples. Purple marks a pill, blue marks 8, red marks a change from the current design.</figcaption></figure>
+<div class="cols c2 plain"><figure><h3>Do</h3><img src="/uploads/cazoo-radius-rule-do.png" width="894" height="672" loading="lazy" alt="The app's home search bar is a pill, and the text field on the search screen has corners of 8."><figcaption>The bar on the home screen opens search, so it's a pill. You type in the one on the search screen, so it's 8.</figcaption></figure><figure><h3>Don't</h3><img src="/uploads/cazoo-radius-rule-dont.png" width="894" height="672" loading="lazy" alt="The same two screens with the corners swapped, both marked in red as wrong."><figcaption>The same screens with the shapes swapped.</figcaption></figure></div>
 </section>
 <section class="part" id="changed"><h2>What changed</h2>
 <ul>

@@ -52,7 +52,7 @@ h3{font-size:var(--font-size-heading-sm);line-height:var(--line-height-subheadin
 .block{padding-block:clamp(56px,8vw,112px)}.intro{max-width:58ch;margin-top:16px;color:var(--color-text-muted)}
 .work{display:grid;gap:clamp(56px,7vw,104px);margin-top:56px}
 .work article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(32px,5vw,72px);align-items:center}
-.work li:nth-child(2) article{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.work li:nth-child(2) figure{order:2}
+.work li:nth-child(even) article{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.work li:nth-child(even) figure{order:2}
 .work figure{aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--color-bg-raised);box-shadow:var(--shadow-raised)}
 .work img{width:100%;height:100%;object-fit:cover;object-position:0 0}
 .work p{margin-top:14px;color:var(--color-text-muted)}.work .metric{color:var(--color-text);font-weight:var(--font-weight-strong);font-size:var(--font-size-heading-xs);line-height:var(--line-height-compact)}
@@ -83,7 +83,7 @@ h3{font-size:var(--font-size-heading-sm);line-height:var(--line-height-subheadin
 .hold{font:inherit;font-size:var(--font-size-small);color:var(--color-text);background:none;border:0;border-top:1px solid var(--color-border);width:100%;text-align:left;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}.hold:hover{text-decoration-thickness:2px}.hold[hidden]{display:none}
 .work figure{position:relative;overflow:visible}.work figure img{border-radius:10px}
 .rest{position:absolute;left:0;bottom:calc(100% - 6px);width:100%;height:46px;pointer-events:none}
-@media(max-width:860px){.hero,.about,.three,.work article,.work li:nth-child(2) article{grid-template-columns:minmax(0,1fr)}.work li:nth-child(2) figure{order:0}.list li{grid-template-columns:minmax(0,1fr)}.list .when{text-align:left}.contact .wrap{grid-template-columns:1fr}.face{width:160px;height:160px}}
+@media(max-width:860px){.hero,.about,.three,.work article,.work li:nth-child(even) article{grid-template-columns:minmax(0,1fr)}.work li:nth-child(even) figure{order:0}.list li{grid-template-columns:minmax(0,1fr)}.list .when{text-align:left}.contact .wrap{grid-template-columns:1fr}.face{width:160px;height:160px}}
 
 .shore .e{fill:color-mix(in oklab,var(--color-stone) 34%,var(--color-bg-page));stroke:color-mix(in oklab,var(--color-stone) 82%,var(--color-bg-page));stroke-width:.8;stroke-linejoin:round}
 .shore .t{stroke:none}.shore .u{fill:color-mix(in oklab,var(--color-stone) calc(var(--ft) + 9%),var(--color-bg-page))}
