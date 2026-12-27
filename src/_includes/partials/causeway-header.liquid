@@ -5,7 +5,7 @@
     <li><a href="/writing/"{% if writing %} aria-current="true"{% endif %}>Writing</a></li>
     <li><a href="/lab/"{% if page.url contains "/lab/" %} aria-current="true"{% endif %}>Lab</a></li>
     <li><a href="/cv/"{% if page.url contains "/cv/" %} aria-current="true"{% endif %}>CV</a></li>
-    <li><a href="/#about">About</a></li>
+    <li><a href="/#about"{% if page.url contains "/about/" %} aria-current="true"{% endif %}>About</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul></nav>
   <div class="colours" id="colours" role="radiogroup" aria-label="Page colours">

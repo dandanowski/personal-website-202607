@@ -15,7 +15,7 @@
   var q=canvas.getContext("2d"),W=0,t=0,sky="clear",amount="fuller",bricks=false,colours=null,spray=[],nextWave=1.5;
   function size(w,scene,much,blocky){
     var d=Math.min(devicePixelRatio||1,2);W=w;sky=scene;amount=much;bricks=blocky;
-    canvas.width=W*d;canvas.height=SH*d;q.setTransform(d,0,0,d,0,0);colours=[hue("--sea1"),hue("--sea2")];
+    canvas.width=W*d;canvas.height=SH*d;q.setTransform(d,0,0,d,0,0);colours=[hue("--color-sea-far"),hue("--color-sea-near")];
   }
   function calm(){spray=[];nextWave=t+1.5}
   function breaker(){ // a swell meets the rock

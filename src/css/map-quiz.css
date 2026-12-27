@@ -5,25 +5,25 @@
    ------------------------------------------------------------------ */
 
 map-quiz {
-  --mq-font:      "Hanken Grotesk", system-ui, sans-serif;
+  --mq-font:      var(--font-family-body);
   --mq-font-mono: var(--mq-font);
 
   --mq-bg:      transparent;
-  --mq-surface: var(--raised);
-  --mq-border:  var(--line);
+  --mq-surface: var(--color-bg-raised);
+  --mq-border:  var(--color-border);
 
-  --mq-text:   var(--ink);
-  --mq-muted:  var(--soft);
-  --mq-accent: var(--accent);
+  --mq-text:   var(--color-text);
+  --mq-muted:  var(--color-text-muted);
+  --mq-accent: var(--color-action);
   --mq-solved: #2f8f5b;
-  --mq-target: color-mix(in oklab, var(--accent) 55%, var(--raised)); /* pale enough for the label on it */
+  --mq-target: color-mix(in oklab, var(--color-action) 55%, var(--color-bg-raised)); /* pale enough for the label on it */
   --mq-wrong:  #d9534f;
 
-  --mq-land:       color-mix(in oklab, var(--ink) 20%, var(--raised));
-  --mq-land-hover: color-mix(in oklab, var(--ink) 32%, var(--raised));
-  --mq-map-stroke: var(--raised);
-  --mq-label:      var(--ink);
-  --mq-label-halo: var(--raised);
+  --mq-land:       color-mix(in oklab, var(--color-text) 20%, var(--color-bg-raised));
+  --mq-land-hover: color-mix(in oklab, var(--color-text) 32%, var(--color-bg-raised));
+  --mq-map-stroke: var(--color-bg-raised);
+  --mq-label:      var(--color-text);
+  --mq-label-halo: var(--color-bg-raised);
 
   --mq-radius:         10px;
   --mq-radius-control: 6px;
@@ -32,12 +32,12 @@ map-quiz {
 }
 
 map-quiz::part(wrap) { border: none; box-shadow: none; }
-map-quiz::part(heading) { font-weight: 600; letter-spacing: -0.02em; }
+map-quiz::part(heading) { font-weight:var(--font-weight-strong); letter-spacing:var(--letter-spacing-subheading); }
 map-quiz::part(card) { box-shadow: none; }
-map-quiz::part(card):hover { border-color: var(--accent); box-shadow: none; }
-map-quiz::part(button) { font-size: 16px; font-weight: 600; }
-map-quiz::part(button-primary) { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+map-quiz::part(card):hover { border-color: var(--color-action); box-shadow: none; }
+map-quiz::part(button) { font-size:var(--font-size-small); font-weight:var(--font-weight-strong); }
+map-quiz::part(button-primary) { background: var(--color-action); color: var(--color-text-on-action); border-color: transparent; }
 map-quiz::part(button-secondary) { background: transparent; }
-map-quiz::part(option):hover { color: var(--accent); border-color: var(--accent); }
-map-quiz::part(progress) { background: var(--accent); }
+map-quiz::part(option):hover { color: var(--color-action); border-color: var(--color-action); }
+map-quiz::part(progress) { background: var(--color-action); }
 map-quiz::part(zoom-button) { box-shadow: none; }

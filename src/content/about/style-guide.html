@@ -1,0 +1,117 @@
+---
+layout: layouts/causeway-page.liquid
+title: Style guide
+description: The type, colour, shadow and page elements this site is made from, in all five skies, with measured contrast.
+crumb: { url: "/#about", title: "About" }
+lede: What this site is made from. The type stays put. The colours and shadows come from the weather at the Giant's Causeway, which picks one of five skies.
+toc:
+  - { id: type, label: Type sizes }
+  - { id: settings, label: Type settings }
+  - { id: backgrounds, label: Backgrounds }
+  - { id: text, label: Text and actions }
+  - { id: lines, label: Lines and shadow }
+  - { id: scenery, label: Scenery }
+  - { id: layers, label: Rock layers }
+  - { id: elements, label: Elements }
+skies:
+  - { id: clear, name: Clear }
+  - { id: rain, name: Rain }
+  - { id: snow, name: Snow }
+  - { id: evening, name: Evening }
+  - { id: storm, name: Storm }
+# Names and purposes live here. Values never do: assets/js/style-guide.js reads them from the stylesheet.
+# `on` lists the backgrounds a text colour is used on, for measuring its contrast.
+# Each size with the line height, letter spacing and weight it's used with.
+type:
+  - { size: display, line: tight, spacing: display, weight: strong, use: "The home page's opening line", say: "Causeway" }
+  - { size: title, line: tight, spacing: display, weight: strong, use: "The title of every other page", say: "Columns" }
+  - { size: heading-lg, line: heading, spacing: heading, weight: strong, use: "Sections of the home page, and the line that closes every other page", say: "Forty thousand columns" }
+  - { size: heading-md, line: heading, spacing: heading, weight: strong, use: "Sections of a case study or post, and headline numbers", say: "Lava cools from the outside in" }
+  - { size: heading-sm, line: subheading, spacing: subheading, weight: strong, use: "Titles in a list, and headings within a section", say: "Most have six sides, some have five or seven" }
+  - { size: heading-xs, line: subheading, spacing: subheading, weight: strong, use: "Headings in columns and diagrams", say: "The worn tops hold the rain" }
+  - { size: intro, line: compact, weight: regular, use: "The line under a page title. In the strong weight, quotes and opening paragraphs", say: "As the lava cooled it shrank, and the cracks met at the angles that shared out the strain." }
+  - { size: reading, line: body, weight: regular, use: "Posts", say: "Cracks started at the surface and worked down as the heat left, so each column is a record of cooling from the top. The joints across them came later." }
+  - { size: body, line: body, weight: regular, use: "Everything else", say: "Cracks started at the surface and worked down as the heat left, so each column is a record of cooling from the top." }
+  - { size: small, line: compact, weight: regular, use: "Captions, labels and dates. Nothing on the site goes smaller, except code inside it", say: "County Antrim, about 60 million years old" }
+settings:
+  - { name: font-family-body, use: "Everything but code", css: "font-family", say: "Hanken Grotesk, Aa Bb Cc 0123456789" }
+  - { name: font-family-code, use: "Code and token names, in whatever the reader's system provides", css: "font-family", say: "color-bg-page" }
+  - { name: font-size-code, use: "Code, sized to the text around it", css: "font-size", say: "color-bg-page", code: true }
+  - { name: font-weight-regular, use: "Running text", css: "font-weight", say: "Basalt, laterite, chalk" }
+  - { name: font-weight-strong, use: "Headings, buttons and labels", css: "font-weight", say: "Basalt, laterite, chalk" }
+  - { name: font-weight-bold, use: "Emphasis inside running text, and my name in the header", css: "font-weight", say: "Basalt, laterite, chalk" }
+  - { name: line-height-tight, use: "Page titles", css: "line-height", say: "Most of the columns<br>have six sides" }
+  - { name: line-height-heading, use: "Large headings", css: "line-height", say: "Most of the columns<br>have six sides" }
+  - { name: line-height-subheading, use: "Small headings", css: "line-height", say: "Most of the columns<br>have six sides" }
+  - { name: line-height-compact, use: "Short text: intros, captions and labels", css: "line-height", say: "Most of the columns<br>have six sides" }
+  - { name: line-height-body, use: "Running text", css: "line-height", say: "Most of the columns<br>have six sides" }
+  - { name: letter-spacing-display, use: "Page titles", css: "letter-spacing", say: "Giant's Causeway" }
+  - { name: letter-spacing-heading, use: "Large headings", css: "letter-spacing", say: "Giant's Causeway" }
+  - { name: letter-spacing-subheading, use: "Small headings, quotes and opening paragraphs", css: "letter-spacing", say: "Giant's Causeway" }
+groups:
+  - title: Backgrounds
+    id: backgrounds
+    tokens:
+      - { name: color-bg-sky, use: "The top of the page, where the sky starts" }
+      - { name: color-bg-page, use: "The rest of the page, once the sky has faded into it" }
+      - { name: color-bg-raised, use: "Cards and diagrams that sit above the page" }
+      - { name: color-bg-stone, use: "The foot of the page, below the columns. Mixed from the stone and the sky" }
+  - title: Text and actions
+    id: text
+    intro: "The ratio is the lowest contrast against any background the colour is used on. WCAG AA asks for 4.5:1."
+    tokens:
+      - { name: color-text, use: "Headings and body text", on: "color-bg-sky color-bg-page color-bg-raised" }
+      - { name: color-text-muted, use: "Captions, dates and supporting text. Too faint for words in the top 250px of the page, where the sky is strongest", on: "sky-250 color-bg-page color-bg-raised" }
+      - { name: color-action, use: "Buttons, bullets and focus outlines", on: "color-bg-sky color-bg-page color-bg-raised" }
+      - { name: color-text-on-action, use: "Text on a filled button", on: "color-action" }
+      - { name: color-text-on-stone, use: "Everything written on the stone", on: "color-bg-stone" }
+  - title: Lines and shadow
+    id: lines
+    intro: "The shadow falls away from wherever the light is: low on the left on a clear morning, low on the right in the evening, and overhead when it's overcast."
+    tokens:
+      - { name: color-border, use: "Dividers between rows", kind: line }
+      - { name: shadow-raised, use: "Images, and anything else lifted off the page", kind: shadow }
+  - title: Scenery
+    id: scenery
+    tokens:
+      - { name: color-stone, use: "The basalt. Each face of a column mixes in a different amount of sky" }
+      - { name: color-sea-far, use: "The sea at the horizon" }
+      - { name: color-sea-near, use: "The sea where it meets the stones" }
+layers:
+  - { id: lat, name: Laterite, use: "The red band. Old soil, baked by the lava that buried it" }
+  - { id: bas, name: Basalt, use: "The dark band. An earlier lava flow" }
+  - { id: chk, name: Chalk, use: "The pale band, at the bottom of it all" }
+---
+<div class="story guide"><nav class="toc" aria-labelledby="toch"><h2 id="toch">On this page</h2><ul>{% for s in toc %}<li><a href="#{{ s.id }}">{{ s.label }}</a></li>{% endfor %}</ul></nav>
+<div class="tokens">
+<noscript><p>The samples are live, but their values need JavaScript. They're all in <a href="/css/causeway.css">the stylesheet</a>.</p></noscript>
+<section id="type" class="part"><h2>Type sizes</h2><p>Larger sizes grow with the window, between the two numbers given.</p>
+<ul class="type">{% for t in type %}<li><p class="say" style="font-size:var(--font-size-{{ t.size }});line-height:var(--line-height-{{ t.line }});font-weight:var(--font-weight-{{ t.weight }}){% if t.spacing %};letter-spacing:var(--letter-spacing-{{ t.spacing }}){% endif %}">{{ t.say }}</p>
+<div><h3><code>font-size-{{ t.size }}</code></h3><p>{{ t.use }}</p></div>
+<p class="with"><span data-size="font-size-{{ t.size }}"></span><code>line-height-{{ t.line }}</code>{% if t.spacing %}<code>letter-spacing-{{ t.spacing }}</code>{% endif %}<code>font-weight-{{ t.weight }}</code></p></li>
+{% endfor %}</ul></section>
+<section id="settings" class="part"><h2>Type settings</h2>
+<ul class="rows">{% for t in settings %}<li><div><h3><code>{{ t.name }}</code></h3><p>{{ t.use }}</p></div>
+<div class="setting"><p class="say"><span{% if t.code %} class="around"{% else %} style="{{ t.css }}:var(--{{ t.name }})"{% endif %}>{% if t.code %}Set <code>{{ t.say }}</code> for the page{% else %}{{ t.say }}{% endif %}</span></p><p class="with" data-value="{{ t.name }}"></p></div></li>
+{% endfor %}</ul></section>
+{% for group in groups %}<section id="{{ group.id }}" class="part"><h2>{{ group.title }}</h2>{% if group.intro %}<p>{{ group.intro }}</p>{% endif %}
+<ul class="rows">{% for t in group.tokens %}<li><div><h3><code>{{ t.name }}</code></h3><p>{{ t.use }}</p></div>
+<dl class="skies">{% for sky in skies %}<div data-for="{{ sky.id }}"><dt><span class="sw{% if t.kind %} {{ t.kind }}{% elsif t.on %} text{% endif %}" data-sky="{{ sky.id }}" data-token="{{ t.name }}"{% if t.on %} data-on="{{ t.on }}"{% endif %} style="--t:var(--{{ t.name }}){% if t.name == "color-text-on-action" %};--b:var(--color-action){% elsif t.name == "color-text-on-stone" %};--b:var(--color-bg-stone){% endif %}" aria-hidden="true">{% if t.on %}Aa{% elsif t.kind %}<i></i>{% endif %}</span><span class="sky-name">{{ sky.name }}</span></dt><dd></dd></div>{% endfor %}</dl></li>
+{% endfor %}</ul></section>
+{% endfor %}<section id="layers" class="part"><h2>Rock layers</h2><p>The home page cuts down through the cliff. Each layer sets <code>color-bg-section</code> and gives the text tokens new values, so a component works on any of them without knowing where it is. These are lit by the sky you have now.</p>
+<ul class="strata">{% for l in layers %}<li class="{{ l.id }}"><h3>{{ l.name }}</h3><p>{{ l.use }}</p><dl>{% assign names = "color-bg-section color-text color-text-muted color-action" | split: " " %}{% for n in names %}<div><dt><code>{{ n }}</code></dt><dd data-token="{{ n }}" style="--t:var(--{{ n }})"></dd></div>{% endfor %}</dl></li>{% endfor %}</ul></section>
+<section id="elements" class="part"><h2>Elements</h2><p>The real thing in each case, using the same styles as the rest of the site.</p>
+<ul class="rows">
+<li><div><h3>Buttons</h3><p>Filled for the main thing to do, outlined for the other</p></div><p class="cta"><a class="btn" href="/#contact">Get in touch</a> <a class="btn alt" href="/work/">View the work</a></p></li>
+<li><div><h3>Links</h3><p>Underlined, in the colour of the text around them. The line thickens on hover</p></div><p class="plain">Read about <a href="/wrote-about/naming-things-is-hard/">naming tokens</a>, or see <a href="/work/">the work</a>.</p></li>
+<li><div><h3>Topics</h3><p>On posts and case studies</p></div><ul class="topics"><li><a href="/tags/design-tokens/">#design-tokens</a></li><li><a href="/tags/naming/">#naming</a></li></ul></li>
+<li><div><h3>Lists</h3><p>Bullets are hexagons, like the columns</p></div><div class="prose"><ul><li>Basalt, from the lava</li><li>Laterite, from the soil</li></ul><ol><li>The lava cools</li><li>It shrinks and cracks</li></ol></div></li>
+<li><div><h3>Quote</h3><p>For a point worth stopping on</p></div><blockquote><p>Design systems should get out of the way.</p></blockquote></li>
+<li><div><h3>Table</h3><p>Lines between rows and none between columns</p></div><div class="prose"><table><thead><tr><th scope="col">Rock</th><th scope="col">Began as</th></tr></thead><tbody><tr><td>Basalt</td><td>Lava</td></tr><tr><td>Laterite</td><td>Weathered basalt</td></tr><tr><td>Chalk</td><td>Sea-floor ooze</td></tr></tbody></table></div></li>
+<li><div><h3>Code</h3><p>In a line of text, or a block of its own</p></div><div class="prose"><p>Buttons use <code>color-action</code>.</p><pre><code>.btn {
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+}</code></pre></div></li>
+</ul></section>
+</div></div>
+<script src="/assets/js/contrast.js" defer></script><script src="/assets/js/style-guide.js" defer></script>

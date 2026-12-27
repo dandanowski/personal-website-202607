@@ -10,14 +10,12 @@
 
 (function(){
   var LIGHT={snow:"Diffuse, bright",clear:"Soft, low from the left",rain:"Diffuse, no direction",evening:"Long, low from the right",storm:"Faint, wide"};
-  function hex(c){var g=document.createElement("canvas").getContext("2d");g.fillStyle=c;g.fillRect(0,0,1,1);return"#"+[].slice.call(g.getImageData(0,0,1,1).data,0,3).map(function(n){return(n<16?"0":"")+n.toString(16)}).join("")}
-  function lum(h){var n=parseInt(h.slice(1),16);return [n>>16,n>>8&255,n&255].reduce(function(s,c,i){c/=255;c=c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4);return s+c*[.2126,.7152,.0722][i]},0)}
-  function ratio(a,b){a=lum(a);b=lum(b);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+  var hex=Contrast.hex,ratio=Contrast.ratio;
   document.addEventListener("sky",function(e){
     var c=getComputedStyle(document.documentElement),v=function(n){return c.getPropertyValue(n).trim()},put=function(id,hex){var el=document.getElementById(id);el.innerHTML='<span class="chip" style="--c:'+hex+'"></span>'+hex.toUpperCase()};
-    document.getElementById("rh").textContent=document.documentElement.dataset.report;put("t1",v("--sky-low"));put("t2",v("--accent"));document.getElementById("t3").textContent=LIGHT[document.documentElement.dataset.sky];
+    document.getElementById("rh").textContent=document.documentElement.dataset.report;put("t1",v("--color-bg-page"));put("t2",v("--color-action"));document.getElementById("t3").textContent=LIGHT[document.documentElement.dataset.sky];
     // Measured, not claimed: the worst pairing of any text colour with either end of the sky.
-    var low=Infinity;["--ink","--soft","--accent"].forEach(function(t){["--sky-high","--sky-low"].forEach(function(b){low=Math.min(low,ratio(v(t),v(b)))})});document.querySelectorAll(".layer").forEach(function(el){var k=getComputedStyle(el);if(document.documentElement.dataset.stone!=="layers")return;["--ink","--soft","--accent"].forEach(function(n){low=Math.min(low,ratio(hex(k.getPropertyValue(n)),hex(k.backgroundColor)))})});low=Math.min(low,ratio(v("--accent"),v("--on-accent").replace(/^#(.)(.)(.)$/,"#$1$1$2$2$3$3")));
+    var low=Infinity;["--color-text","--color-text-muted","--color-action"].forEach(function(t){[t==="--color-text-muted"?Contrast.MUTED.replace(/var\((.*?)\)/g,function(_,n){return v(n)}):v("--color-bg-sky"),v("--color-bg-page")].forEach(function(b){low=Math.min(low,ratio(hex(v(t)),hex(b)))})});document.querySelectorAll(".layer").forEach(function(el){var k=getComputedStyle(el);if(document.documentElement.dataset.stone!=="layers")return;["--color-text","--color-text-muted","--color-action"].forEach(function(n){low=Math.min(low,ratio(hex(k.getPropertyValue(n)),hex(k.backgroundColor)))})});low=Math.min(low,ratio(v("--color-action"),v("--color-text-on-action").replace(/^#(.)(.)(.)$/,"#$1$1$2$2$3$3")));
     document.getElementById("t4").textContent=(Math.floor(low*10)/10).toFixed(1)+":1, "+(low>=7?"passes AAA":low>=4.5?"passes AA":"fails");
   });
 })();
@@ -64,7 +62,7 @@
   function hue(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
   function coastSize(){
     var b=shore.getBoundingClientRect();seaTop=b.bottom+scrollY-Sea.HEIGHT;skyline=seaTop+Sea.LINE;
-    sea.size(W,sky,amount,blocky());ink=hue("--ink");
+    sea.size(W,sky,amount,blocky());ink=hue("--color-text");
     var n={clear:3,evening:2,rain:0,snow:1,storm:0,dull:2,night:0}[sky]*(amount==="fuller"?2:1);if(W<700)n=Math.min(n,1);
     gulls=[];for(var i=0;i<n;i++)gulls.push({x:rnd(.5,1)*W,y:rnd(.12,.42)*skyline,s:rnd(7,13),p:rnd(0,6),f:0,v:rnd(14,26)});
   }
