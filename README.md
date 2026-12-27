@@ -74,7 +74,8 @@ Every page uses it. The old design's files (`base`, `case`, `post` and `lab` lay
   They're shown at `/about/style-guide/` (linked from the footer and the homepage panel), which reads the values from the stylesheet.
   When you add a token, add its name and purpose to the front matter of `about/style-guide.html`.
 - **To see a sky:** add `?sky=` and one of `clear`, `rain`, `snow`, `evening`, `storm`, `dull` or `night`.
-- **Light or dark:** the switch in the header overrules the weather, and is remembered in the same place as the old design's.
+- **Light or dark:** the switch in the header swaps the weather for a fixed clear day or clear night, and nothing is fetched.
+  The choice is remembered in the same place as the old design's.
 - **Contact headlines:** `_data/headlines.json`, one picked at random per visit.
 - **Amount of weather:** `data-weather` on `<html>` in `causeway.liquid`: `still`, `subtle` or `fuller`.
 - **Weather source:** [Open-Meteo](https://open-meteo.com/), called from the visitor's browser at most every

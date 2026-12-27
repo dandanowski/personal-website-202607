@@ -5,7 +5,7 @@
      data-sky     which colour tokens apply: clear, rain, snow, evening or storm
      data-scene   what is going on. The same names, plus two dry skies that borrow
                   another's colours: "dull" (rain's greys) and "night" (storm's darks)
-                  (If the visitor has chosen light or dark, data-sky is the nearest sky that obeys.)
+                  (If the visitor has chosen light or dark it's always "clear" or "night", and no weather is fetched.)
      data-report  the sentence shown in the homepage panel
    and sends a "sky" event, with the scene as its detail, whenever that changes.
 
@@ -18,6 +18,10 @@
   var KEY = "causeway-weather", FRESH = 15 * 60 * 1000, PATIENCE = 5000;
   var BORROWS = { dull: "rain", night: "storm" };
   var PREVIEW = { clear: "Clear, 9°, light westerly", rain: "Steady rain, 7°, breezy", snow: "Light snow, 1°, still", evening: "Clear, 12°, light westerly", storm: "Thunderstorm, 6°, gale from the west", dull: "Overcast, 8°, light westerly", night: "Clear, 4°, still" };
+  var FIXED = {
+    light: { scene: "clear", report: "A calm, clear day at the Giant's Causeway, because you chose light." },
+    dark: { scene: "night", report: "A calm, clear night at the Giant's Causeway, because you chose dark." }
+  };
   // A visitor can overrule the weather. Same key as theme-ls.js, so the choice holds across both designs.
   var CHOICE = "theme", chosen = null;
   try { chosen = localStorage.getItem(CHOICE); } catch (e) {}
@@ -73,18 +77,16 @@
 
   function set(next, report) {
     now = { scene: next, report: report };
-    var sky = BORROWS[next] || next;
-    if (chosen === "light" && sky === "storm") sky = next === "night" ? "clear" : "rain";
-    if (chosen === "dark" && sky !== "storm") { sky = "storm"; if (next !== "rain" && next !== "snow") next = "night"; } // no sun in a dark sky
-    root.dataset.scene = next; root.dataset.sky = sky;
-    root.dataset.report = report + (chosen === "light" || chosen === "dark" ? " Kept " + chosen + ", as you chose." : "");
+    if (FIXED[chosen]) { next = FIXED[chosen].scene; report = FIXED[chosen].report; } // `now` keeps the weather, for switching back
+    root.dataset.scene = next; root.dataset.sky = BORROWS[next] || next;
+    root.dataset.report = report;
     if (ready) document.dispatchEvent(new CustomEvent("sky", { detail: next }));
   }
   // A change of sky fades the whole page as one picture. Fading each part by itself let the stones lag
   // behind the sections, which can't fade. No support, or less motion wanted: it just changes.
   function turn(next, report) {
     if (now.scene === next && now.report === report) return;
-    fade(now.scene !== next, next, report);
+    fade(now.scene !== next && !FIXED[chosen], next, report);
   }
   function fade(worth, next, report) {
     if (ready && worth && !document.hidden && document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(function () { set(next, report); });
@@ -96,6 +98,7 @@
     try { var k = JSON.parse(sessionStorage.getItem(KEY)); return k && Date.now() - k.at < FRESH ? k : null; } catch (e) { return null; }
   }
   function look() {
+    if (FIXED[chosen] || PREVIEW[asked]) return;
     var k = kept(); if (k) return show(k.c, Date.now());
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, PATIENCE);
     fetch(FEED, { signal: stop.signal, referrerPolicy: "no-referrer", credentials: "omit" })
@@ -110,6 +113,7 @@
   }
 
   var asked = (/[?&]sky=(\w+)/.exec(location.search) || [])[1], first = kept();
+  if (PREVIEW[asked]) chosen = null; // a preview shows what was asked for, until the switch is used
   if (PREVIEW[asked]) set(asked, "This is a preview, not the real sky. " + PREVIEW[asked] + ".");
   else if (first) show(first.c, Date.now());
   else set(sun(Date.now()).up < -4 ? "night" : "clear", "Checking the sky over the Giant's Causeway…");
@@ -118,7 +122,7 @@
     ready = true; set(now.scene, now.report);
     var inputs = document.querySelectorAll("#colours input");
     function mark() { inputs.forEach(function (i) { i.checked = i.value === (chosen || "auto"); }); }
-    function choose(v) { chosen = v === "light" || v === "dark" ? v : null; mark(); fade(true, now.scene, now.report); }
+    function choose(v) { chosen = FIXED[v] ? v : null; mark(); fade(true, now.scene, now.report); look(); }
     mark();
     inputs.forEach(function (i) { i.addEventListener("change", function () {
       try { if (i.value === "auto") localStorage.removeItem(CHOICE); else localStorage.setItem(CHOICE, i.value); } catch (e) {}
@@ -126,7 +130,6 @@
     }); });
     addEventListener("storage", function (e) { if (e.key === CHOICE) choose(e.newValue); });
     widen();
-    if (PREVIEW[asked]) return;
     look();
     setInterval(function () { if (!document.hidden) look(); }, FRESH);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) look(); });
