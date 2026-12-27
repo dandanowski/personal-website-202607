@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 short: AI working modes
 title: "Should AI be the tool or make the tool?"
@@ -14,7 +14,7 @@ toc:
   - { id: "s4", label: "What I was actually testing" }
   - { id: "s5", label: "Where this leaves things" }
 related:
-  - { url: "/wrote-about/a-primitive-token-generator-for-figma/", title: "Primitive Token Generator" }
+  - { url: "/wrote-about/a-primitive-token-generator-in-figma/", title: "Primitive Token Generator" }
   - { url: "/writing/", title: "More writing" }
 ---
 

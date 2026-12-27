@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 short: token docs
 title: "Generating token docs for free"
@@ -18,6 +18,6 @@ related:
 
 <p><a href="https://gsg-design.github.io/style-guide.html">Here's the proof of concept</a>, with filtering of tokens by type and by where they sit in the token structure.</p>
 
-<a href="https://gsg-design.github.io/style-guide.html"><img src="/uploads/atolls-token-docs-poc.png" alt="GSG design-system documentation site, proof of concept" style="display:block;width:100%;border:1px solid var(--line2);border-radius:8px;margin:24px 0"></a>
+<figure><a href="https://gsg-design.github.io/style-guide.html"><img src="/uploads/atolls-token-docs-poc.png" width="1173" height="986" alt="GSG design-system documentation site, proof of concept"></a></figure>
 
 <p>Like most PoCs, it's sitting on a shelf for now — but I'm hoping it takes on a life of its own in a future project.</p>

@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 short: map quiz
 title: "A map quiz for the two countries I live between"
@@ -15,7 +15,7 @@ toc:
   - { id: "s5", label: "Where it stands" }
 related:
   - { url: "/lab/map-quiz/", title: "Try the quiz" }
-  - { url: "/wrote-about/a-primitive-token-generator-for-figma/", title: "Primitive Token Generator" }
+  - { url: "/wrote-about/a-primitive-token-generator-in-figma/", title: "Primitive Token Generator" }
   - { url: "/writing/", title: "More writing" }
 ---
 
@@ -31,7 +31,7 @@ It also became a project *about* the technology itself. I wanted to understand w
 
 Ireland was the starting point. Once the architecture was there — SVG paths, JSON data, three modes — the component didn't know what geography it was displaying. Adding the US and Europe was a matter of running the GeoJSON converter and pointing it at the result. Europe came along mostly because the projection work was already done.
 
-<img src="/uploads/map-quiz-learn-mode.png" alt="The US map in Learn mode, with Kansas selected and its capital shown in a callout" style="border-radius: 4px">
+<figure><img src="/uploads/map-quiz-learn-mode.png" width="1017" height="754" alt="The US map in Learn mode, with Kansas selected and its capital shown in a callout"></figure>
 
 ## What it does
 
@@ -43,7 +43,7 @@ The map is zoomable and pannable throughout, which matters more than it sounds. 
 
 For the US and Europe quizzes, Learn mode shows more than the quiz tests. D.C. and the five inhabited territories are shown and labelled in Learn mode but left out of the quiz — same for the six European microstates (Monaco, San Marino, and the rest, which are sub-pixel at map scale and rendered as positioned markers rather than outlines). They show up differently, with a legend, so it's clear what's quizzed and what's just context.
 
-<img src="/uploads/map-quiz-rhode-island-zoom.png" alt="The map zoomed into the northeast, with Rhode Island selected and labelled with its abbreviation" style="border-radius: 4px">
+<figure><img src="/uploads/map-quiz-rhode-island-zoom.png" width="1003" height="753" loading="lazy" alt="The map zoomed into the northeast, with Rhode Island selected and labelled with its abbreviation"></figure>
 
 If you point the component at a manifest file, it shows a quiz picker. Point it at a single quiz file and it skips to the mode picker. Either way, everything's self-contained.
 

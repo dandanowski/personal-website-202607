@@ -1,4 +1,8 @@
 module.exports = function (eleventyConfig) {
+  // `devOnly` pages have no URL in a production build but stay in collections,
+  // so without this they'd be listed on the live site with a dead link.
+  const hasPage = (item) => Boolean(item.url);
+
   // Static assets copied as-is
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/assets");
@@ -13,14 +17,14 @@ module.exports = function (eleventyConfig) {
 
   // Case studies, newest design-system work first by explicit order
   eleventyConfig.addCollection("caseStudies", (c) =>
-    c.getFilteredByTag("case").sort((a, b) => a.data.order - b.data.order)
+    c.getFilteredByTag("case").filter(hasPage).sort((a, b) => a.data.order - b.data.order)
   );
 
   // Design-system case studies only — used for the homepage's capped preview
   eleventyConfig.addCollection("dsCaseStudies", (c) =>
     c
       .getFilteredByTag("case")
-      .filter((item) => item.data.group === "ds")
+      .filter((item) => hasPage(item) && item.data.group === "ds")
       .sort((a, b) => a.data.order - b.data.order)
   );
 
@@ -44,7 +48,7 @@ module.exports = function (eleventyConfig) {
   // Draft notes carry `topics` too (for their own display), but they're
   // data-only (permalink: false) and must never surface on the public
   // /tags/ pages, which link straight to `item.url`.
-  const isPublishable = (item) => !(item.data.tags || []).includes("draft");
+  const isPublishable = (item) => hasPage(item) && !(item.data.tags || []).includes("draft");
 
   // Topic tags: any content item can declare `topics: [...]` in front matter.
   // One sorted, de-duplicated slug list drives the /tags/<slug>/ pagination.
@@ -84,6 +88,16 @@ module.exports = function (eleventyConfig) {
       .filter((item) => (item.data.topics || []).includes(tag))
       .sort((a, b) => b.date - a.date)
   );
+
+  // Markdown headings come out without ids, so "On this page" links had nothing to
+  // land on. Gives each <h2> that lacks one the next id from the page's `toc`.
+  eleventyConfig.addFilter("headingIds", (html, toc) => {
+    let i = 0;
+    return (html || "").replace(/<h2( [^>]*)?>/g, (tag, attrs) => {
+      const entry = (toc || [])[i++];
+      return !entry || /\bid=/.test(attrs || "") ? tag : `<h2 id="${entry.id}"${attrs || ""}>`;
+    });
+  });
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },

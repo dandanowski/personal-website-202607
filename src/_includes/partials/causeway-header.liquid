@@ -1,9 +1,10 @@
 <header class="wrap top"><a class="name" href="/">{{ site.name }}</a>
   <nav aria-label="Main"><ul>
+    {% assign writing = false %}{% if page.url contains "/writing/" or page.url contains "/wrote-about/" %}{% assign writing = true %}{% endif %}
     <li><a href="/work/"{% if page.url contains "/work/" %} aria-current="true"{% endif %}>Work</a></li>
-    <li><a href="/writing/"{% if page.url contains "/wrote-about/" %} aria-current="true"{% endif %}>Writing</a></li>
-    <li><a href="/lab/">Lab</a></li>
-    <li><a href="/cv/">CV</a></li>
+    <li><a href="/writing/"{% if writing %} aria-current="true"{% endif %}>Writing</a></li>
+    <li><a href="/lab/"{% if page.url contains "/lab/" %} aria-current="true"{% endif %}>Lab</a></li>
+    <li><a href="/cv/"{% if page.url contains "/cv/" %} aria-current="true"{% endif %}>CV</a></li>
     <li><a href="/#about">About</a></li>
     <li><a href="/#contact">Contact</a></li>
   </ul></nav>

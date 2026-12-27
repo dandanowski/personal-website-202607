@@ -29,9 +29,12 @@ module.exports = {
     // didn't set a layout (several of the older drafts are bare notes).
     layout: (data) => {
       if (tagsOf(data).includes("draft") && !data.layout) {
-        return "layouts/post.liquid";
+        return "layouts/causeway-post.liquid";
       }
       return data.layout;
     },
+
+    // A layout chosen above doesn't bring its own front matter with it.
+    reading_page: (data) => data.reading_page || tagsOf(data).includes("draft"),
   },
 };

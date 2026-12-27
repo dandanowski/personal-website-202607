@@ -1,31 +1,16 @@
 ---
-layout: layouts/base.liquid
+layout: layouts/causeway-page.liquid
+crumb: { url: "/tags/", title: "All topics" }
 pagination:
   data: collections.tagList
   size: 1
   alias: tag
 eleventyComputed:
   permalink: "/tags/{{ tag }}/"
-  title: "#{{ tag }} — Dan Danowski"
+  title: "#{{ tag }}"
+  heading: "#{{ tag }}"
   description: "Work and writing tagged #{{ tag }}."
 ---
-<div class="wrap crumb"><a href="/">dan</a> &nbsp;/&nbsp; <a href="/tags/">tags</a> &nbsp;/&nbsp; <span class="here">#{{ tag }}</span></div>
-
-<section class="rule-bottom">
-  <div class="wrap" style="padding-top:66px;padding-bottom:46px">
-    <div class="kicker">tag</div>
-    <h1 class="section-h" style="font-size:clamp(30px,4.2vw,48px)">#{{ tag }}</h1>
-  </div>
-</section>
-
-<section class="wrap" style="padding-top:8px;padding-bottom:60px">
-  {% assign tagged = collections.all | withTopic: tag %}
-  {% for item in tagged %}<a class="post-row" href="{{ item.url }}">
-    <div class="when">{% if item.data.tags contains "case" %}case study{% else %}{{ item.data.date | date: "%b %-d, %Y" }}<br><span class="rt">{{ item.data.reading }}</span>{% if item.data.updated %}<br><span class="upd">updated {{ item.data.updated | date: "%b %-d, %Y" }}</span>{% endif %}{% endif %}</div>
-    <div>
-      <h2>{{ item.data.title }}</h2>
-      <p>{{ item.data.lede | default: item.data.subtitle }}</p>
-    </div>
-    <div class="go">view &nbsp;&rarr;</div>
-  </a>{% endfor %}
-</section>
+{% assign tagged = collections.all | withTopic: tag %}<ul class="list">
+{% for item in tagged %}<li><h2><a href="{{ item.url }}">{{ item.data.title | escape_once }}</a></h2><p>{{ item.data.lede | default: item.data.subtitle | escape_once }}</p><p class="when">{% if item.data.tags contains "case" %}Case study{% else %}<time datetime="{{ item.data.date | date: "%Y-%m-%d" }}">{{ item.data.date | date: "%-d %b %Y" }}</time>, <span>{{ item.data.reading }}</span>{% if item.data.updated %}<br>Updated {{ item.data.updated | date: "%-d %b %Y" }}{% endif %}{% endif %}</p></li>
+{% endfor %}</ul>

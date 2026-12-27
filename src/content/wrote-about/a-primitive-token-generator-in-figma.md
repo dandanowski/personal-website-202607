@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 short: primitive token generator
 title: "How I stopped setting up design tokens by hand"
@@ -25,7 +25,7 @@ So I built a Figma plugin to handle it. And since I wanted to see what working w
 
 The result is **Primitive Token Generator**, a plugin that generates five categories of tokens (Color, Typography, Spacing, Border Radius, and Elevation) from a handful of inputs and exports them directly as Figma variables.
 
-![The plugin UI alongside the generated canvas documentation in Figma](/uploads/ptg-hero.png)
+<figure><img src="/uploads/ptg-hero.png" width="1922" height="1082" alt="The plugin UI alongside the generated canvas documentation in Figma"></figure>
 
 ## The primitive layer is always first
 
@@ -43,19 +43,19 @@ Five tabs, one per token category. Each one follows the same pattern: the one or
 
 Generates ramps using OKLCH, which matters because it's why the stops actually look evenly spaced to the eye. Older approaches in sRGB or HSL never quite managed that. Drop in a seed hex, the plugin derives endpoints and fills in the stops with a bezier curve you can reshape. It opens with four pre-generated defaults (blue, green, red, neutral) so there's something to look at straight away.
 
-![The color tab showing the ramp list, seed color input, and the stop preview strip](/uploads/ptg-colors.png)
+<figure><img src="/uploads/ptg-colors.png" width="672" height="1032" loading="lazy" alt="The color tab showing the ramp list, seed color input, and the stop preview strip"></figure>
 
 ### Typography
 
 Covers font families, font sizes, and line heights. Sizes use a ratio scale anchored to a base value (Minor Second, Major Third, Perfect Fourth) and export as integer px values. Font family inputs get autocomplete from whatever fonts are available in your current Figma file. Everything exports under a `font/` group in the variables panel. The advanced panel lets you reshape the curve for each sub-scale independently.
 
-![The Line Height sub-tab with the advanced bezier curve editor open](/uploads/ptg-typography-advanced.png)
+<figure><img src="/uploads/ptg-typography-advanced.png" width="672" height="1032" loading="lazy" alt="The Line Height sub-tab with the advanced bezier curve editor open"></figure>
 
 ### Spacing and Radius
 
 Both work from a base value with a scale type: linear, geometric, or a t-shirt hybrid for spacing. Individual stops can be adjusted in a table after generation if something needs nudging.
 
-![The spacing tab showing the base unit input and visual tile preview](/uploads/ptg-spacing.png)
+<figure><img src="/uploads/ptg-spacing.png" width="672" height="1032" loading="lazy" alt="The spacing tab showing the base unit input and visual tile preview"></figure>
 
 ### Elevation
 

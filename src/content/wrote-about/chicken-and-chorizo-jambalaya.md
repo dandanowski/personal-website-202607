@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: recipe
 topics: ["recipe"]
 title: "Chicken and chorizo jambalaya, just spicy enough"

@@ -14,4 +14,4 @@ reading_page: true
 {{ content }}
 </article></div></div>
 {% include "partials/causeway/end.liquid" %}
-<div class="ground-foot"><section class="wrap nextcase"><p>Next case study</p><h2><a href="{{ next.url }}">{{ next.title }}</a></h2><p class="cta"><a class="btn" href="mailto:{{ site.email }}">Get in touch</a></p></section></div>
+<div class="ground-foot"><section class="wrap nextcase"><p>{% if next.url contains "/work/" %}Next case study{% else %}Back to the work{% endif %}</p><h2><a href="{{ next.url }}">{{ next.title }}</a></h2><p class="cta"><a class="btn" href="mailto:{{ site.email }}">Get in touch</a></p></section></div>

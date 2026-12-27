@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 short: design sprinting
 title: "Design sprinting with ProCon"
@@ -17,7 +17,7 @@ related:
 ---
 <p class="lead">Designing the right environment for the team to be creative became just as important as being creative myself. I introduced design sprints into the discovery process of feature development — and it changed who got to make decisions.</p>
 
-<img src="/uploads/procon-design-sprint-hero.png" alt="Design sprint workshop" style="display:block;width:100%;border:1px solid var(--line2);border-radius:8px;margin:8px 0 32px">
+<figure><img src="/uploads/procon-design-sprint-hero.png" width="960" height="328" alt="Design sprint workshop"></figure>
 
 <p>During my time at <a href="https://www.aveva.com/">AVEVA</a>, I focused mainly on enterprise web applications. The reality was a development-led setup: we churned out features and rarely circled back for a second version.</p>
 
@@ -29,9 +29,9 @@ related:
 
 <p>Our first step was mapping the current experience flow for the problem we were trying to solve. I'd convinced the office manager to paint one of the conference room walls with whiteboard paint — and I'm glad they agreed, because the user flows we dealt with were often complex enough to need the space.</p>
 
-<img src="/uploads/procon-design-sprint-workshop.png" alt="Team mapping a user flow on a whiteboard wall during the design sprint" style="display:block;width:100%;border:1px solid var(--line2);border-radius:8px;margin:24px 0">
-<img src="/uploads/procon-comms-flow.png" alt="Communication flow diagram from the design sprint" style="display:block;width:100%;border:1px solid var(--line2);border-radius:8px;margin:24px 0">
-<img src="/uploads/procon-wireframe-sketches.png" alt="Wireframe sketches from the design sprint" style="display:block;width:100%;border:1px solid var(--line2);border-radius:8px;margin:24px 0 32px">
+<figure><img src="/uploads/procon-design-sprint-workshop.png" width="960" height="551" loading="lazy" alt="Team mapping a user flow on a whiteboard wall during the design sprint"></figure>
+<figure><img src="/uploads/procon-comms-flow.png" width="2644" height="1524" loading="lazy" alt="Communication flow diagram from the design sprint"></figure>
+<figure><img src="/uploads/procon-wireframe-sketches.png" width="2819" height="2651" loading="lazy" alt="Wireframe sketches from the design sprint"></figure>
 
 <h2 id="s2">Bring the team along on the journey, just don't name it</h2>
 <p>The team was given three to five days during the kickoff workshop to address the problem: mapping out the user flow and highlighting pain points surfaced by the core problem, additional user feedback, or our own observations.</p>

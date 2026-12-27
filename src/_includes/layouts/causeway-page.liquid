@@ -1,0 +1,12 @@
+---
+layout: layouts/causeway.liquid
+reading_page: true
+---
+{% comment %} Everything that isn't a case study or a post: the index pages, CV and lab. {% endcomment %}
+<div class="wrap page">
+{% if crumb %}<p class="crumb"><a href="{{ crumb.url }}">{{ crumb.title }}</a></p>{% endif %}
+<header class="head"><h1>{{ heading | default: title }}</h1>{% if lede %}<p class="lede">{{ lede }}</p>{% endif %}</header>
+{{ content }}
+</div>
+{% include "partials/causeway/end.liquid" %}
+<div class="ground-foot"><section class="wrap nextcase">{% include "partials/causeway-headline.liquid" %}<p>Permanent, contract, or leadership — open to remote and relocation across the UK and Ireland.</p><p class="cta"><a class="btn" href="mailto:{{ site.email }}">{{ site.email }}</a> <a class="btn alt" href="{{ site.linkedin }}">LinkedIn</a></p></section></div>

@@ -1,50 +1,14 @@
 ---
-layout: layouts/base.liquid
+layout: layouts/causeway-page.liquid
 title: Work — design systems and product design case studies
 description: Design systems built and scaled from startup to enterprise, plus product design craft backing up the systems work.
+heading: "Design systems, built and scaled at three different scales"
+lede: "From a from-zero startup build to 60 enterprise brands to 150+ products across five tech stacks — the same question every time: what makes this reliable for everyone who ships against it?"
 ---
-<section class="rule-bottom">
-  <div class="wrap" style="padding-top:66px;padding-bottom:8px">
-    <div class="kicker">work</div>
-    <h1 class="section-h" style="max-width:24ch">Design systems, built and scaled at three different scales</h1>
-    <p style="font-size:clamp(16px,1.7vw,19px);line-height:1.55;color:var(--mute);max-width:60ch;margin:14px 0 38px">From a from-zero startup build to 60 enterprise brands to 150+ products across five tech stacks — the same question every time: what makes this reliable for everyone who ships against it?</p>
-  </div>
-  <div class="wrap" style="padding-bottom:70px">
-    {% for cs in collections.caseStudies %}{% if cs.data.group == "ds" %}<a class="work-row" href="{{ cs.url }}">
-      <div class="idx">{{ cs.data.card.n }}</div>
-      {% include "partials/work-thumb.liquid" %}
-      <div>
-        <div class="k">{{ cs.data.card.kicker }}</div>
-        <h3>{{ cs.data.card.title }}</h3>
-        <p>{{ cs.data.card.blurb }}</p>
-        <span class="metric">{{ cs.data.card.metric }}</span>
-      </div>
-      <div class="right">
-        <div class="role">{{ cs.data.card.role }}</div>
-        <div class="go">view case &nbsp;&rarr;</div>
-      </div>
-    </a>{% endif %}{% endfor %}
-    <div style="border-top:1px solid var(--line2)"></div>
-  </div>
-</section>
-
-<section class="band-tint">
-  <div class="wrap" style="padding-top:72px;padding-bottom:18px">
-    <div class="kicker">product design craft</div>
-    <h2 class="section-h">Not design-system cases — product problems, solved with method</h2>
-    <p style="font-size:15px;color:var(--mute);max-width:58ch;margin:0 0 34px;line-height:1.55">Supporting evidence that the systems work is backed by hands-on product design and front-end delivery.</p>
-  </div>
-  <div class="wrap" style="padding-bottom:72px">
-    <div class="craft-grid">
-      {% for cs in collections.caseStudies %}{% if cs.data.group == "craft" %}<a class="craft-card" href="{{ cs.url }}">
-        <div class="top"><span>{{ cs.data.card.n }}</span><span>view &nbsp;&rarr;</span></div>
-        {% if cs.fileSlug == "northwest-vipers-website" %}<div class="card-teaser"><figure style="margin:0"><img src="/uploads/vipers-home.png" alt=""><figcaption style="font-family:var(--mono);font-size:9px;letter-spacing:0.06em;color:var(--mute);margin-top:5px">BEFORE</figcaption></figure><figure style="margin:0"><img src="/uploads/vipers-new-home.png" alt=""><figcaption style="font-family:var(--mono);font-size:9px;letter-spacing:0.06em;color:var(--accent);margin-top:5px">AFTER</figcaption></figure></div>{% endif %}
-        {% if cs.fileSlug == "cycloid-nested-teams" %}<div class="card-teaser"><figure style="margin:0"><img src="/uploads/cycloid-nested-teams-assigned-teams.png" alt=""><figcaption style="font-family:var(--mono);font-size:9px;letter-spacing:0.06em;color:var(--mute);margin-top:5px">TEAMS</figcaption></figure><figure style="margin:0"><img src="/uploads/cycloid-nested-teams-project-teams.png" alt=""><figcaption style="font-family:var(--mono);font-size:9px;letter-spacing:0.06em;color:var(--accent);margin-top:5px">PROJECT VIEW</figcaption></figure></div>{% endif %}
-        <div class="k" style="font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:0.04em;margin-bottom:10px">{{ cs.data.card.kicker }}</div>
-        <h3>{{ cs.data.card.title }}</h3>
-        <p>{{ cs.data.card.blurb }}</p>
-        <div class="foot">{{ cs.data.card.role }}</div>
-      </a>{% endif %}{% endfor %}
-    </div>
-  </div>
-</section>
+<ul class="work">
+{% for cs in collections.caseStudies %}{% if cs.data.group == "ds" %}<li><article>{% if cs.data.card.image %}<figure><img src="{{ cs.data.card.image }}" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}></figure>{% endif %}<div><h2><a href="{{ cs.url }}">{{ cs.data.card.title | escape_once }}</a></h2><p class="metric">{{ cs.data.card.metric | escape_once }}</p><p>{{ cs.data.card.blurb | escape_once }}</p><p>{{ cs.data.card.role | escape_once }}</p></div></article></li>
+{% endif %}{% endfor %}</ul>
+<section class="craft" aria-labelledby="craft"><h2 id="craft">Not design-system cases — product problems, solved with method</h2><p class="intro">Supporting evidence that the systems work is backed by hands-on product design and front-end delivery.</p>
+<ul class="three">
+{% for cs in collections.caseStudies %}{% if cs.data.group == "craft" %}<li>{% if cs.data.card.image %}<img src="{{ cs.data.card.image }}" alt="" loading="lazy">{% endif %}<h3><a href="{{ cs.url }}">{{ cs.data.card.title | escape_once }}</a></h3><p>{{ cs.data.card.blurb | escape_once }}</p><p class="role">{{ cs.data.card.role | escape_once }}</p></li>
+{% endif %}{% endfor %}</ul></section>

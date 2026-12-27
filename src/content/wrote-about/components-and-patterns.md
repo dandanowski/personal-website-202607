@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 short: components & patterns
 title: "Defining your design-system buckets"
@@ -19,7 +19,7 @@ related:
 ---
 <p class="lead">Defining clear categories for each part of your design system goes a long way toward adoption and maintenance. There are many ways to do this — here's what worked for me.</p>
 
-<img src="/uploads/components-patterns-hero.png" alt="Components and patterns" style="display:block;width:100%;border:1px solid var(--line2);border-radius:8px;margin:8px 0 32px">
+<figure><img src="/uploads/components-patterns-hero.png" width="960" height="328" alt="Components and patterns"></figure>
 
 <h2 id="s1">Like atomic design?</h2>
 <p>Like many, listening to <a href="https://bradfrost.com/">Brad Frost</a> talk about <a href="https://bradfrost.com/blog/post/atomic-web-design/">Atomic Design</a> was eye-opening. Breaking a design down into constituent, reusable parts really resonated with me and changed how I approached designing digital products.</p>

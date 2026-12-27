@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 short: naming things is hard
 title: "Naming things is hard"
@@ -24,13 +24,9 @@ related:
 <p>I considered sharing the spreadsheet here, but honestly it's a little embarrassing. It's over-engineered. It's over-complicated. It's naïve. And wrong — wrong in so many ways.</p>
 <p>So when the deadline loomed, a simpler solution came to light.</p>
 
-<figure class="anatomy">
-  <div class="card">
-    <div class="ttl">TOKEN ANATOMY</div>
-    <div class="name"><span style="color:#2E51FF">comp</span><span class="sep">.</span><span style="color:var(--ink)">button</span><span class="sep">.</span><span style="color:#1F8A5B">color</span><span class="sep">.</span><span style="color:#9a6cf0">background-emphasized</span></div>
-    <div class="legend"><span><span style="color:#2E51FF">■</span> scope</span><span><span style="color:var(--ink)">■</span> component</span><span><span style="color:#1F8A5B">■</span> property group</span><span><span style="color:#9a6cf0">■</span> property</span></div>
-  </div>
-  <figcaption>The first two parts — scope + a unique component name — guarantee no clashes with anything else in the system.</figcaption>
+<figure>
+<ul class="anatomy" aria-label="Token anatomy"><li><code>comp</code>scope</li><li><code>button</code>component</li><li><code>color</code>property group</li><li><code>background-emphasized</code>property</li></ul>
+<figcaption>The first two parts — scope + a unique component name — guarantee no clashes with anything else in the system.</figcaption>
 </figure>
 
 <h2 id="s2">More guidelines than actual code</h2>

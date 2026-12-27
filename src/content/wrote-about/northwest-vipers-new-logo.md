@@ -1,5 +1,5 @@
 ---
-layout: layouts/post.liquid
+layout: layouts/causeway-post.liquid
 tags: post
 title: "A new logo for the Northwest Vipers"
 subtitle: "The amateur American football club I play for turned ten and needed a rebrand. I offered to help."
@@ -21,7 +21,7 @@ The Northwest Vipers are an amateur American football club based in the northwes
 
 I offered to pitch some ideas.
 
-![Old and new Vipers logo](/uploads/logo-vipers-update.png)
+<figure><img src="/uploads/logo-vipers-update.png" width="2808" height="1352" alt="Old and new Vipers logo"></figure>
 
 ## Why the rebrand needed to happen
 
@@ -41,7 +41,7 @@ The second was a completely different direction. A large V letterform — for Vi
 
 The 3D layering effect is in the V itself — the gold and crimson layers sit slightly offset, giving the shape a sense of depth without any gradient or shadow. The same technique Netflix uses on their wordmark: simple, but it makes the difference between a mark that looks flat and one that looks considered.
 
-![Close-up of the V mark showing the layered depth effect](/uploads/logo-vipers-upclose.png)
+<figure><img src="/uploads/logo-vipers-upclose.png" width="1194" height="405" loading="lazy" alt="Close-up of the V mark showing the layered depth effect"></figure>
 
 They went with the new one. I wasn't expecting that, honestly. The safer choice was right there.
 
@@ -49,7 +49,7 @@ The new name is cleaner geographically too. Northwest covers Donegal, Derry, and
 
 ## Where it landed
 
-![The Northwest Vipers logo on the back of a jersey at a game](/uploads/logo-vipers-insitu.png)
+<figure><img src="/uploads/logo-vipers-insitu.png" width="1200" height="800" loading="lazy" alt="The Northwest Vipers logo on the back of a jersey at a game"></figure>
 
 The club is pleased with it, which is what matters. Is it my finest work? Probably not. But it's a solid logo for a club of volunteers that needed something they could actually use consistently, and it came from a file format that won't degrade every time someone exports it. For a rebrand that had to please founding members with a decade of attachment to the old mark, going smoothly was the real brief.
 
