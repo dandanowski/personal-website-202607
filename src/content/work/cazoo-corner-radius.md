@@ -21,7 +21,7 @@ card:
   kicker: "design system · visual foundations · decision-making"
   title: "Cazoo — one corner-radius rule for three products"
   blurb: "Turned three products' radius habits into one switchable set of real screens, changed my own decision twice on evidence, and ended with a rule designers already half-followed."
-  metric: "5 options · 3 products · 1 rule"
+  metric: "9 options · 3 products · 1 rule"
   role: "Design system lead"
 next:
   label: "next case"
@@ -47,7 +47,7 @@ toc:
 <p>Corner radius looks like a small decision. It isn't, because it touches every component on every screen, and everyone has an opinion about it. The work that mattered wasn't picking a number. It was making the options easy to compare on real screens, deciding, and then writing down why, so that the next new component doesn't need another debate.</p>
 <h3>Three things I'd tell another design system lead</h3>
 <ul class="cols c3"><li><h4>Compare options on real screens, with a switch.</h4>
-<p>A scale on a swatch page tells you nothing. The same search results page in five radius options tells you a lot.</p></li><li><h4>Decide, then let people object.</h4>
+<p>A scale on a swatch page tells you nothing. The same search results page in nine radius options tells you a lot.</p></li><li><h4>Decide, then let people object.</h4>
 <p>Consensus voting stalled. A decision with a five-day objection window moved, and still gave everyone a place to disagree.</p></li><li><h4>Write the rule as a behaviour.</h4>
 <p>“Radius follows what an element does” covers components that don't exist yet. A table of values doesn't.</p></li></ul>
 </section>
@@ -65,7 +65,7 @@ toc:
 <li><strong>One scale for the website and the app,</strong> not one each.</li>
 <li><strong>Focus where radius shows most:</strong> the vehicle card and its photos, and the controls.</li>
 </ul>
-<p>Here are six of the options on the same search results. Only the corners change.</p>
+<p>Here's today's website and five of the nine options, on the same search results. Only the corners change.</p>
 <div class="cols c2 plain"><figure><h3>Today's website</h3><img src="/uploads/cazoo-radius-live.png" width="944" height="540" loading="lazy" alt="Filter chips and fields have slightly rounded corners, and the car card has very round ones."></figure><figure><h3>B: Crisp</h3><img src="/uploads/cazoo-radius-b.png" width="944" height="540" loading="lazy" alt="Chips, fields, photos and the save button are all nearly square."></figure><figure><h3>C: Balanced</h3><img src="/uploads/cazoo-radius-c.png" width="944" height="540" loading="lazy" alt="Filter chips are pills, with slightly rounded fields and photos."></figure><figure><h3>D: Soft</h3><img src="/uploads/cazoo-radius-d.png" width="944" height="540" loading="lazy" alt="Filter chips are pills, with rounder fields and photos."></figure><figure><h3>E: Pill for controls, 12 for the rest</h3><img src="/uploads/cazoo-radius-e.png" width="944" height="540" loading="lazy" alt="Search, filter chips and the sort control are pills, and the photos have rounded corners."></figure><figure><h3>E3: Pill for controls, 4 for the rest</h3><img src="/uploads/cazoo-radius-e3.png" width="944" height="540" loading="lazy" alt="Search, filter chips and the sort control are pills, and the photos are nearly square."></figure></div>
 </section>
 <section class="part" id="options"><h2>From crisp to soft, then a split</h2>
