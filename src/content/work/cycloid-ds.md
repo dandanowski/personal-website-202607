@@ -53,7 +53,7 @@ toc:
 </section>
 <section class="part" id="pipeline"><h2>AI-assisted pipeline</h2>
 <p>With the structure in place, I built an AI-assisted pipeline to keep three sources of truth in sync. Claude built the tooling; once running, the pipeline operates as part of the normal build with no AI involvement.</p>
-<figure><ol class="flow"><li><span>Source</span>Figma Variables</li><li><span>Transform</span>StyleDictionary</li><li><span>Output</span>VueJS, Histoire</li></ol><figcaption>Built with Claude: StyleDictionary transforms + a custom Figma plugin to keep Variables in sync with the pipeline.</figcaption></figure>
+<figure><ol class="flow"><li><span>Source<span class="vh">: </span></span>Figma Variables</li><li><span>Transform<span class="vh">: </span></span>StyleDictionary</li><li><span>Output<span class="vh">: </span></span>VueJS, Histoire</li></ol><figcaption>Built with Claude: StyleDictionary transforms + a custom Figma plugin to keep Variables in sync with the pipeline.</figcaption></figure>
 <blockquote><p>I'd built the equivalent pipeline manually in a previous role. With Claude, this version shipped in under two weeks — a concrete baseline for what AI-augmented delivery actually buys you.</p></blockquote>
 <figure><img src="/uploads/cycloid-ds-histoire-output.png" width="1552" height="1227" loading="lazy" alt="Histoire documentation site showing the Core token tier — core-color-ui-primary ramp with LCH values and CSS variable names"><figcaption>The pipeline's real output — Histoire, showing the Core tier ramp the semantic layer builds on.</figcaption></figure>
 </section>

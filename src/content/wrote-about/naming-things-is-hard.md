@@ -25,7 +25,7 @@ related:
 <p>So when the deadline loomed, a simpler solution came to light.</p>
 
 <figure>
-<ul class="anatomy" aria-label="Token anatomy"><li><code>comp</code>scope</li><li><code>button</code>component</li><li><code>color</code>property group</li><li><code>background-emphasized</code>property</li></ul>
+<ul class="anatomy" aria-label="Token anatomy"><li><code>comp</code><span class="vh">: </span>scope</li><li><code>button</code><span class="vh">: </span>component</li><li><code>color</code><span class="vh">: </span>property group</li><li><code>background-emphasized</code><span class="vh">: </span>property</li></ul>
 <figcaption>The first two parts — scope + a unique component name — guarantee no clashes with anything else in the system.</figcaption>
 </figure>
 

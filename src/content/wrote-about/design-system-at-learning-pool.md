@@ -42,7 +42,7 @@ A parallel effort from the development team was already underway to consolidate 
 I wrote scripts with SQL queries to extract theme settings from each instance and pull them into a centralised, dedicated database — one place that held the theme data for all our customers, separated from the systems that consumed them. The theme values were no longer properties of individual Moodle instances; they were independent data that could be read and applied however was needed.
 
 <figure>
-<ol class="flow"><li>Theme database</li><li>Deployment script</li><li>Moodle instances <span>council A</span><span>council B</span><span>council C</span></li></ol>
+<ol class="flow"><li>Theme database</li><li>Deployment script</li><li>Moodle instances<span class="vh">:</span> <span>council A<span class="vh">, </span></span><span>council B<span class="vh">, </span></span><span>council C</span></li></ol>
 <figcaption>After: 300+ instances, managed from one place.</figcaption>
 </figure>
 

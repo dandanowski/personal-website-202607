@@ -89,7 +89,7 @@ layers:
 <section id="type" class="part"><h2>Type sizes</h2><p>Larger sizes grow with the window, between the two numbers given.</p>
 <ul class="type">{% for t in type %}<li><p class="say" style="{% if t.family %}font-family:var(--font-family-{{ t.family }});{% endif %}font-size:var(--font-size-{{ t.size }});line-height:var(--line-height-{{ t.line }});font-weight:var(--font-weight-{{ t.weight }}){% if t.spacing %};letter-spacing:var(--letter-spacing-{{ t.spacing }}){% endif %}">{{ t.say }}</p>
 <div><h3><code>font-size-{{ t.size }}</code></h3><p>{{ t.use }}</p></div>
-<p class="with"><span data-size="font-size-{{ t.size }}"></span>{% if t.family %}<code>font-family-{{ t.family }}</code>{% endif %}<code>line-height-{{ t.line }}</code>{% if t.spacing %}<code>letter-spacing-{{ t.spacing }}</code>{% endif %}<code>font-weight-{{ t.weight }}</code></p></li>
+<p class="with"><span data-size="font-size-{{ t.size }}"></span> {% if t.family %}<code>font-family-{{ t.family }}</code> {% endif %}<code>line-height-{{ t.line }}</code> {% if t.spacing %}<code>letter-spacing-{{ t.spacing }}</code> {% endif %}<code>font-weight-{{ t.weight }}</code></p></li>
 {% endfor %}</ul></section>
 <section id="settings" class="part"><h2>Type settings</h2>
 <ul class="rows">{% for t in settings %}<li><div><h3><code>{{ t.name }}</code></h3><p>{{ t.use }}</p></div>

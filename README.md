@@ -47,6 +47,9 @@ plain HTML: one `<section class="part" id="…"><h2>…</h2> … </section>` per
   note on the numbers.
 - `devOnly: true`: only on the local dev server, and left out of every list on the live site.
 - Layouts to reuse: `cols c2` / `cols c3`, `side`, `flow`, `beds`, `was-now`, `browser`, `blockquote`.
+- It should also read well without the styles, as in Firefox's Reader View. Put two pictures side by side in a
+  `<section class="cols c2 plain">`, as Reader View drops them from a `div`. Where only the styling separates two pieces of
+  text, add the punctuation: `Figma<span class="vh">: </span>`. Mark the insides of a drawing `aria-hidden="true"`.
 
 ## Add a blog post
 

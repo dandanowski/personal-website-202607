@@ -5,12 +5,12 @@ reading_page: true
 {% comment %} Posts, recipes and draft previews. Recipes have no toc or related; bare drafts may have no date. {% endcomment %}
 <div class="wrap">
 <p class="crumb">{% if tags contains "recipe" %}<a href="/tags/recipe/">All recipes</a>{% else %}<a href="/writing/">All writing</a>{% endif %}</p>
+<article class="entry prose{% unless toc %} plain{% endunless %}">
 <header class="head"><h1>{{ title }}</h1>{% if subtitle %}{% unless content contains subtitle %}<p class="lede">{{ subtitle }}</p>{% endunless %}{% endif %}
 {% if date %}<p class="byline"><time datetime="{{ date | date: "%Y-%m-%d" }}">{{ date | date: "%-d %B %Y" }}</time>{% if reading %}, {{ reading }}{% endif %}{% if updated %}. Updated <time datetime="{{ updated | date: "%Y-%m-%d" }}">{{ updated | date: "%-d %B %Y" }}</time>{% endif %}</p>{% endif %}
 {% if topics %}<ul class="topics" aria-label="Topics">{% for t in topics %}<li><a href="/tags/{{ t }}/">#{{ t }}</a></li>{% endfor %}</ul>{% endif %}</header>
-<div class="story{% unless toc %} plain{% endunless %}">{% if toc %}<nav class="toc" aria-labelledby="toch"><h2 id="toch">On this page</h2><ul>{% for s in toc %}<li><a href="#{{ s.id }}">{{ s.label }}</a></li>{% endfor %}</ul></nav>{% endif %}
-<article class="prose">
+{% if toc %}<nav class="toc sidebar" aria-labelledby="toch"><h2 id="toch">On this page</h2><ul>{% for s in toc %}<li><a href="#{{ s.id }}">{{ s.label }}</a></li>{% endfor %}</ul></nav>{% endif %}
 {{ content | headingIds: toc }}
-</article></div></div>
+</article></div>
 {% if ending == "bricks" %}{% include "partials/causeway/end-bricks.liquid" %}{% else %}{% include "partials/causeway/end.liquid" %}{% endif %}
 <div class="ground-foot"><section class="wrap nextcase">{% for r in related %}{% if forloop.first %}<p>Read next</p><h2><a href="{{ r.url }}">{{ r.title }}</a></h2><p class="more">{% else %}<a href="{{ r.url }}">{{ r.title }}</a> {% endif %}{% if forloop.last %}</p>{% endif %}{% endfor %}{% if tags contains "recipe" %}<h2><a href="/tags/recipe/">All recipes</a></h2>{% endif %}<p class="cta"><a class="btn" href="mailto:{{ site.email }}">Get in touch</a></p></section></div>
