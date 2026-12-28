@@ -14,6 +14,9 @@ meta:
   - { label: "TEAM", value: "Three product designers · app, website, dealer product" }
   - { label: "TIMEFRAME", value: "Two days of planning · agreed 10 Dec 2026" }
   - { label: "TOOLS", value: "Claude · Jira", mono: "mono" }
+share: # link previews: JPEG, 1200x630
+  image: "/uploads/share/cazoo-q1-planning.jpg"
+  alt: "A timeline of design work for the first quarter of 2027, by designer"
 card:
   image: "/uploads/cazoo-plan-chart.png"
   n: "03"

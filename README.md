@@ -42,6 +42,8 @@ plain HTML: one `<section class="part" id="…"><h2>…</h2> … </section>` per
 
 - `group`: `ds` for the main work list, `craft` for the second one. `order` sets the position.
 - `card`: how it appears in lists. `card.image` is its picture; `metric` is for `ds` only.
+- `share`: the picture and alt text for link previews (LinkedIn, Slack). A JPEG, 1200 × 630, in `uploads/share/`. Any
+  page can set it; without one, a page gets the Causeway. The tags are in `partials/share.liquid`.
 - `results`: optional headline numbers. Add `was` to show a before and after.
 - `outcome`: optional. How it ended, in a sentence or two, for work without headline numbers. With `results`, it's a
   note on the numbers.

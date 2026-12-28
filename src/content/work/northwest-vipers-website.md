@@ -14,6 +14,9 @@ meta:
   - { label: "SCOPE", value: "Strategy, IA, design, front-end, deploy" }
   - { label: "STACK", value: "11ty · Markdown · Pages CMS · GitHub Pages · Claude", mono: "mono" }
   - { label: "CONTEXT", value: "Self-directed · volunteer club" }
+share: # link previews: JPEG, 1200x630
+  image: "/uploads/share/northwest-vipers-website.jpg"
+  alt: "The Northwest Vipers homepage: players in red helmets lined up before a play"
 card:
   image: "/uploads/vipers-2026-home.webp"
   n: "01"

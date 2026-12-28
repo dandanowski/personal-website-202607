@@ -18,6 +18,9 @@ meta:
       mono: "mono",
     }
   - { label: "PERIOD", value: "Mar 2022 – May 2025" }
+share: # link previews: JPEG, 1200x630
+  image: "/uploads/share/atolls-ds.jpg"
+  alt: "Parts of the Atolls component library: tables, tabs, chips, accordions and form fields"
 card:
   image: "/uploads/atolls-component-library.png"
   n: "01"

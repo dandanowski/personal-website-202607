@@ -14,6 +14,9 @@ meta:
   - { label: "SCOPE", value: "Discovery, IA, three connected surfaces" }
   - { label: "DRIVER", value: "EU contract — thousands of users" }
   - { label: "REFERENCES", value: "GitLab · GitHub group/subgroup models", mono: "mono" }
+share: # link previews: JPEG, 1200x630
+  image: "/uploads/share/cycloid-nested-teams.jpg"
+  alt: "A Cycloid project page listing its teams, their roles and members"
 card:
   image: "/uploads/cycloid-nested-teams-project-teams.png"
   n: "02"

@@ -14,6 +14,9 @@ meta:
   - { label: "SCOPE", value: "Token architecture, Figma/code sync" }
   - { label: "STACK", value: "Figma Variables · StyleDictionary · VueJS · Histoire · Claude", mono: "mono" }
   - { label: "PERIOD", value: "Oct 2025 – Apr 2026" }
+share: # link previews: JPEG, 1200x630
+  image: "/uploads/share/cycloid-ds.jpg"
+  alt: "Colour tokens recovered from Cycloid, shown as rows of swatches from light to dark"
 card:
   image: "/uploads/cycloid-ds-color-tokens-recovered.png"
   n: "03"

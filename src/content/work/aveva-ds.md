@@ -14,6 +14,9 @@ meta:
   - { label: "SCOPE", value: "Strategy, programme management, adoption" }
   - { label: "FOUNDATION", value: "Material Design v2 · design tokens · Azure DevOps · SAFe", mono: "mono" }
   - { label: "PERIOD", value: "2015 – Feb 2022" }
+share: # link previews: JPEG, 1200x630
+  image: "/uploads/share/aveva-ds.jpg"
+  alt: "Four dense AVEVA control-room screens with charts, maps and status boards"
 card:
   image: "/uploads/aveva-ds-control-room-extensions.png"
   n: "02"
