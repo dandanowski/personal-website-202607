@@ -224,7 +224,7 @@
       if(sky==="snow"){var n=Math.round(w/5),h=new Float32Array(n),p=rnd(0,6);for(var i=0;i<n;i++)h[i]=11+4*Math.sin(i*.07+p)+2*Math.sin(i*.19+p*2);drift(x,h,3,w-6,42);rests.push({e:e,h:h,w:w,x:x})}
       else for(var k=0,m=rnd(5,9);k<m;k++)leaf(x,{r:rnd(8,12),c:LEAF[k%4],p:0,a:(k%2?1.35:-1.35)+rnd(-.2,.2)},rnd(.06,.94)*w,36,true);
       fig.appendChild(e);
-      var card=fig.closest("article"),link=card.querySelector("a");
+      var card=fig.closest("article"),link=card.querySelector("h2 a,h3 a"); // the title: the image's own link never takes focus
       if(sky!=="snow")card.onpointerenter=shake;link.onfocus=function(){if(link.matches(":focus-visible"))shake()};
       function shake(){
         var top=card.querySelector(".rest");if(!top||top.gone||!moving()||!top.animate)return;top.gone=true;
