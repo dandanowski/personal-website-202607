@@ -8,7 +8,7 @@ lede: "Mostly design systems — tokens, governance, and the unglamorous decisio
 <ul class="list">
 {% for post in collections.posts %}<li><h2><a href="{{ post.url }}">{{ post.data.title | escape_once }}</a></h2><div><p>{{ post.data.subtitle | escape_once }}</p><ul class="topics" aria-label="Topics">{% for t in post.data.topics %}<li><a href="/tags/{{ t }}/">#{{ t }}</a></li>{% endfor %}</ul></div><p class="when"><time datetime="{{ post.data.date | date: "%Y-%m-%d" }}">{{ post.data.date | date: "%-d %b %Y" }}</time>, <span>{{ post.data.reading }}</span>{% if post.data.updated %}<br>Updated {{ post.data.updated | date: "%-d %b %Y" }}{% endif %}</p></li>
 {% endfor %}</ul>
-<section class="craft" aria-labelledby="drafts"><h2 id="drafts">In the notebook: drafts in progress</h2>
+{% if site.showDrafts %}<section class="craft" aria-labelledby="drafts"><h2 id="drafts">In the notebook: drafts in progress</h2>
 <ul class="list drafts">
 {% for d in collections.drafts %}{% if d.data.highlightDraft %}<li><h3>{{ d.data.title | escape_once }}</h3><p>{% for t in d.data.topics %}#{{ t }} {% endfor %}</p><p class="when">Draft, {{ d.data.when }}</p></li>
-{% endif %}{% endfor %}</ul></section>
+{% endif %}{% endfor %}</ul></section>{% endif %}

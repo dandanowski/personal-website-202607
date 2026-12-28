@@ -40,7 +40,7 @@ module.exports = function (eleventyConfig) {
 
   // Draft notes living in wrote-about/_drafts — not yet published, never
   // written to the site (permalink: false). writing.html shows the ones
-  // flagged `highlightDraft: true`, in curated order.
+  // flagged `highlightDraft: true`, in curated order, if `showDrafts` is on in site.json.
   eleventyConfig.addCollection("drafts", (c) =>
     c.getFilteredByTag("draft").sort((a, b) => a.data.order - b.data.order)
   );
