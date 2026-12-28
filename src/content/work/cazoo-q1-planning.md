@@ -10,7 +10,7 @@ title: "Cazoo — planning Product Design's Q1 2027"
 kicker: "design leadership · capacity planning · AI-assisted design"
 lede: "In two days of Q1 planning, I turned “Design is needed” into a number: how many design days each of our three product designers had, and how far over Q1 the work ran. The plan was agreed on 10 December 2026. Within a day, the work was on its way into Jira, with Claude skills to keep it up to date."
 meta:
-  - { label: "ROLE", value: "Design system lead, across all three products" }
+  - { label: "ROLE", value: "Senior Design Engineer, Design System · across all three products" }
   - { label: "TEAM", value: "Three product designers · app, website, dealer product" }
   - { label: "TIMEFRAME", value: "Two days of planning · agreed 10 Dec 2026" }
   - { label: "TOOLS", value: "Claude · Jira", mono: "mono" }
@@ -20,7 +20,7 @@ card:
   kicker: "design leadership · capacity planning · AI-assisted design"
   title: "Cazoo — planning Product Design's Q1 2027"
   blurb: "Turned “design is needed” into design days per designer, built a live plan with Claude during planning, and showed AI's effect on the quarter task by task."
-  role: "Design system lead"
+  role: "Senior Design Engineer, Design System"
 next:
   label: "back to the work"
   title: "See all case studies"

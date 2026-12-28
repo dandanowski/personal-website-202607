@@ -11,7 +11,7 @@ title: "Cazoo — one corner-radius rule for three products"
 kicker: "design system · visual foundations · decision-making"
 lede: "Our website, app and dealer product each rounded corners their own way, and the design system had a scale but no rule for when to use it. In under two weeks I took the team from a deliberately vague brief to a decision and a rule a designer can apply without looking anything up: if it does something now, it's a pill; if it holds a value, it's 8."
 meta:
-  - { label: "ROLE", value: "Design system lead, across all three products" }
+  - { label: "ROLE", value: "Senior Design Engineer, Design System · across all three products" }
   - { label: "TEAM", value: "Three product designers · app, website, dealer product" }
   - { label: "TIMEFRAME", value: "4–17 Dec 2026 · decided 16 Dec" }
   - { label: "TOOLS", value: "Figma variables · Claude", mono: "mono" }
@@ -22,7 +22,7 @@ card:
   title: "Cazoo — one corner-radius rule for three products"
   blurb: "Turned three products' radius habits into one switchable set of real screens, changed my own decision twice on evidence, and ended with a rule designers already half-followed."
   metric: "9 options · 3 products · 1 rule"
-  role: "Design system lead"
+  role: "Senior Design Engineer, Design System"
 next:
   label: "next case"
   title: "Cazoo — planning Product Design's Q1 2027"
