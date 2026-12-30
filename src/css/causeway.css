@@ -37,7 +37,7 @@ section[id]{scroll-margin-top:24px}
 body{--color-bg-section:var(--color-bg-page);font:var(--font-weight-regular) var(--font-size-body)/var(--line-height-body) var(--font-family-body);color:var(--color-text);background:linear-gradient(var(--color-bg-sky),var(--color-bg-page) 900px) var(--color-bg-page) no-repeat}
 [data-sky=storm]{color-scheme:dark}
 h1{font-family:var(--font-family-heading);font-size:var(--font-size-display);line-height:var(--line-height-tight);letter-spacing:var(--letter-spacing-display);font-weight:var(--font-weight-strong);max-width:15ch}
-h2{font-family:var(--font-family-heading);font-size:var(--font-size-heading-lg);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);font-weight:var(--font-weight-strong);max-width:22ch}
+h2{font-family:var(--font-family-heading);font-size:var(--font-size-heading-lg);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);font-weight:var(--font-weight-strong);max-width:32ch}
 h3{font-size:var(--font-size-heading-sm);line-height:var(--line-height-subheading);letter-spacing:var(--letter-spacing-subheading);font-weight:var(--font-weight-strong)}
 .hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:clamp(28px,3vw,40px) 72px;align-items:end;padding-block:clamp(20px,2vw,28px) 44px}
 .hero h1{grid-column:1/-1}.lede{font-size:var(--font-size-intro);line-height:var(--line-height-compact);max-width:36ch}
