@@ -7,6 +7,8 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy({ "src/content/uploads": "uploads" });
+  // At the root, because browsers ask for /favicon.ico there whatever the page says
+  eleventyConfig.addPassthroughCopy({ "src/icons": "/" });
 
   // Lab experiments occasionally ship their own JS/data files, colocated
   // with the page so relative fetches ("data/x.json") resolve correctly.

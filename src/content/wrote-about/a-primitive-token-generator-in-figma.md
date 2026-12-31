@@ -79,4 +79,6 @@ The plugin is working, I'm using it on live projects, and it's now live on the [
 
 Version 2 scope, roughly: a semantic token layer builder on top of the primitives, multi-mode variable support for light/dark and density, maybe Google Fonts integration for the font family picker.
 
+Primitives are only the first layer, though. For what gets built on top of them, here's how I scaled [one token architecture across 60+ brands](/work/atolls-ds/).
+
 If you give it a try, I'd love to hear how it goes — [get in touch](mailto:dan.danowski@gmail.com).

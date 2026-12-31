@@ -90,6 +90,8 @@ Every page uses it. The old design's files (`base`, `case`, `post` and `lab` lay
   If it can't be reached, the page shows a calm day or night, and says so.
 - **Visitor counts:** [GoatCounter](https://dan-danowski.goatcounter.com/), added to builds only, so `npm start` is never counted.
   `/about/privacy/` says what's counted and has the opt-out. Change what the site stores or fetches, and change that page too.
+- **Browser tab icon:** Blue, Dan's dog, in both themes. `src/icons/` is copied to the root of the site. `favicon.svg` is cropped
+  close to the face, and the `.ico` (16 and 32px) is exported from it. `apple-touch-icon.png` (180px) is the whole drawing.
 
 ## Notes
 
