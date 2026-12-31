@@ -1,8 +1,8 @@
 /* Case studies and posts: the same sky, no falling weather. */
 
 .crumb{padding-top:clamp(20px,3vw,40px);font-size:var(--font-size-small)}.crumb a{display:inline-block;padding:4px 0}
-.head{padding-block:12px clamp(40px,5vw,64px)}.head h1{font-size:var(--font-size-title);max-width:16ch}
-.head .lede{margin-top:28px;max-width:54ch}
+.head{padding-block:12px clamp(40px,5vw,64px)}.head h1{font-size:var(--font-size-title);max-width:22ch}
+.head .lede{margin-top:28px;max-width:64ch}
 .gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,56px);margin-top:clamp(36px,4vw,52px)}
 .gains div{display:flex;flex-direction:column-reverse;justify-content:flex-end;border-top:2px solid var(--color-text);padding-top:14px}
 .gains dt{color:var(--color-text-muted)}.gains dd{font-family:var(--font-family-heading);font-size:var(--font-size-heading-md);line-height:var(--line-height-heading);letter-spacing:var(--letter-spacing-heading);font-weight:var(--font-weight-strong)}.gains .was{color:var(--color-text-muted);font-weight:var(--font-weight-regular)}

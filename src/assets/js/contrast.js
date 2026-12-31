@@ -1,7 +1,8 @@
 /* Measuring colour, for the homepage panel and the style guide.
    Contrast.hex(any CSS colour) gives #rrggbb; Contrast.ratio(a, b) is WCAG's, from two of those.
    Contrast.MUTED is the worst sky muted text can sit on: 250px down the page. Muted text
-   is dimmed to suit that, so it must not be used for words any higher. Nothing does today; the first is at about 296px. */
+   is dimmed to suit that, so it must not be used for words any higher. Nothing does: the homepage panel
+   can sit higher, so its labels are a darker mix. */
 (function () {
   var g = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
   function hex(c) {
