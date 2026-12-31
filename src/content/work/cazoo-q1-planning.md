@@ -57,7 +57,7 @@ toc:
 <section class="part" id="problem"><h2>Design was a dependency with no size</h2>
 <p>We have three product designers: one each for the app, the website and our product for car dealers. I lead the design system and work across all three.</p>
 <p>Q1 2027 planning started from a backlog of opportunities. Each row said whether it needed design, but not how much. In the first session, a designer was noting “design dependency” against items as they came up. Nobody could say whether the designers could do it all, or which items would be late for engineering.</p>
-<p>I asked the team, mid-session, for t-shirt sizes. Then I needed somewhere to add them up.</p>
+<p>I'd seen planning on a bigger scale at AVEVA, which followed Scaled Agile, over several quarterly planning events. So I asked the team, mid-session, for t-shirt sizes. Then I needed somewhere to add them up.</p>
 </section>
 <section class="part" id="approach"><h2>A live plan, built with Claude during planning</h2>
 <p>I built the plan as a web page with Claude, while planning was still going on. I set the rules and made the calls. Claude turned them into charts, and kept the page up to date as the room changed its mind. The page went through more than 70 versions in two days.</p>

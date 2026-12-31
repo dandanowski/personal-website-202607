@@ -8,7 +8,7 @@ lede: "From a from-zero startup build to 60 enterprise brands to 150+ products a
 <ul class="work">
 {% for cs in collections.caseStudies %}{% if cs.data.group == "ds" %}<li><article>{% if cs.data.card.image %}<figure><a href="{{ cs.url }}" tabindex="-1" aria-hidden="true"><img src="{{ cs.data.card.image }}" alt=""{% unless forloop.first %} loading="lazy"{% endunless %}></a></figure>{% endif %}<div><h2><a href="{{ cs.url }}">{{ cs.data.card.title | escape_once }}</a></h2><p class="metric">{{ cs.data.card.metric | escape_once }}</p><p>{{ cs.data.card.blurb | escape_once }}</p><p>{{ cs.data.card.role | escape_once }}</p></div></article></li>
 {% endif %}{% endfor %}</ul>
-<section class="craft" aria-labelledby="craft"><h2 id="craft">Not design-system cases — product problems, solved with method</h2><p class="intro">Supporting evidence that the systems work is backed by hands-on product design and front-end delivery.</p>
+<section class="craft" aria-labelledby="craft"><h2 id="craft">Beyond design systems: product and team problems, solved with method</h2><p class="intro">Supporting evidence that the systems work is backed by hands-on product design and front-end delivery.</p>
 <ul class="three">
 {% for cs in collections.caseStudies %}{% if cs.data.group == "craft" %}<li>{% if cs.data.card.image %}<a href="{{ cs.url }}" tabindex="-1" aria-hidden="true"><img src="{{ cs.data.card.image }}" alt="" loading="lazy"></a>{% endif %}<h3><a href="{{ cs.url }}">{{ cs.data.card.title | escape_once }}</a></h3><p>{{ cs.data.card.blurb | escape_once }}</p><p class="role">{{ cs.data.card.role | escape_once }}</p></li>
 {% endif %}{% endfor %}</ul></section>
