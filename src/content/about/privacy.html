@@ -1,0 +1,43 @@
+---
+layout: layouts/causeway-page.liquid
+title: Privacy
+description: What this site counts, what your browser keeps, which other services it asks for things, and how to opt out of being counted.
+crumb: { url: "/#about", title: "About" }
+lede: I count page visits so I know what's worth writing more of. I don't set cookies, show adverts or keep anything that identifies you.
+---
+<div class="prose">
+<h2>What's counted</h2>
+<p>I use <a href="https://www.goatcounter.com/">GoatCounter</a>, a small open source counter. It tells me how many times each page was visited, which sites people came from, and the browsers, systems, screen sizes and countries they used.</p>
+<p>To avoid counting you twice, it holds your IP address and browser details in memory for up to eight hours. They aren't saved with the counts. Its <a href="https://www.goatcounter.com/help/privacy">privacy policy</a> has the detail.</p>
+<h2>Opt out</h2>
+<p id="count-status" role="status">Nothing is counted if JavaScript is off, or if your browser blocks sites from storing data.</p>
+<p><button type="button" class="btn" id="count-switch" hidden></button></p>
+<h2>What your browser keeps</h2>
+<p>If you choose light or dark, or opt out here, your browser remembers it. It also keeps the last weather report until you close the tab. None of that is sent to me.</p>
+<h2>Other services</h2>
+<p>Your browser also asks other companies for a few things, and they can see your IP address when it does:</p>
+<ul>
+<li><a href="https://policies.google.com/privacy">Google Fonts</a>, for the typefaces.</li>
+<li><a href="https://open-meteo.com/en/terms">Open-Meteo</a>, for the weather that colours each page. It's asked about a fixed place, not where you are, and isn't asked at all if you choose light or dark.</li>
+<li><a href="https://policies.google.com/privacy">YouTube</a>, on the two posts with a video in them. Its player may set its own cookies.</li>
+</ul>
+<p>The site is hosted by <a href="https://www.hostinger.com/legal/privacy-policy">Hostinger</a>, which keeps a short log of requests, as web hosts do.</p>
+<p>Any questions, email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+<script>
+// "skipgc" is GoatCounter's own opt-out: its script reads it before counting, so there's nothing else to keep in step.
+(function () {
+  var KEY = "skipgc", button = document.getElementById("count-switch"), status = document.getElementById("count-status");
+  function out() { return localStorage.getItem(KEY) === "t"; }
+  function show() {
+    status.textContent = out() ? "Your visits aren't being counted in this browser." : "Your visits are being counted in this browser.";
+    button.textContent = out() ? "Count my visits" : "Don't count my visits";
+  }
+  try { show(); } catch (e) { return; } // storage is blocked, so the counter can't run either
+  button.hidden = false;
+  button.addEventListener("click", function () {
+    if (out()) localStorage.removeItem(KEY); else localStorage.setItem(KEY, "t");
+    show();
+  });
+})();
+</script>
+</div>

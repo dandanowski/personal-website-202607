@@ -88,6 +88,8 @@ Every page uses it. The old design's files (`base`, `case`, `post` and `lab` lay
 - **Weather source:** [Open-Meteo](https://open-meteo.com/), called from the visitor's browser at most every
   15 minutes. Its free service is for non-commercial use and needs the credit link that's on every page.
   If it can't be reached, the page shows a calm day or night, and says so.
+- **Visitor counts:** [GoatCounter](https://dan-danowski.goatcounter.com/), added to builds only, so `npm start` is never counted.
+  `/about/privacy/` says what's counted and has the opt-out. Change what the site stores or fetches, and change that page too.
 
 ## Notes
 

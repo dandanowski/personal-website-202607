@@ -45,7 +45,7 @@ h3{font-size:var(--font-size-heading-sm);line-height:var(--line-height-subheadin
 .hero h1{grid-column:1/-1}.lede{font-size:var(--font-size-intro);line-height:var(--line-height-compact);max-width:36ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-block;padding:14px 22px;border-radius:8px;background:var(--color-action);color:var(--color-text-on-action);font-weight:var(--font-weight-strong);text-decoration:none;border:2px solid var(--color-action)}
-.btn:hover{text-decoration:underline}.btn.alt{background:none;color:var(--color-action)}
+button.btn{font:inherit;font-weight:var(--font-weight-strong);cursor:pointer}.btn:hover{text-decoration:underline}.btn.alt{background:none;color:var(--color-action)}
 .read{border-top:2px solid var(--color-text);padding-top:14px;font-size:var(--font-size-small);line-height:var(--line-height-compact)}
 .read h2{font-family:var(--font-family-body);font-size:var(--font-size-body);letter-spacing:0;line-height:var(--line-height-compact);max-width:none}
 .read table{width:100%;border-collapse:collapse;margin-top:10px}.read th{font-weight:var(--font-weight-regular);text-align:left;color:color-mix(in oklab,var(--color-text-muted),var(--color-text) 40%)} /* these can sit higher in the sky than muted text is measured for (see contrast.js), so they're darker */
