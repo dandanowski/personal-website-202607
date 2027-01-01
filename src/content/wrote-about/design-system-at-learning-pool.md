@@ -30,10 +30,7 @@ At that scale, it was already unsustainable. If a customer raised a theme bug, y
 
 The root of the problem was where Moodle stored theme settings: in a database table inside each instance. That meant the canonical version of a customer's theme lived inside the system they were using — not somewhere you controlled, not somewhere you could version, not somewhere you could script against.
 
-<figure>
-<ul class="instances"><li>Moodle instance <span>Theme settings</span></li><li>Moodle instance <span>Theme settings</span></li><li>Moodle instance <span>Theme settings</span></li></ul>
-<figcaption>Before: ×80 instances, each managed separately.</figcaption>
-</figure>
+<figure><img src="/uploads/learning-pool-single-theme-flow.png" width="962" height="404" loading="lazy" style="box-sizing:border-box;background:#fff;padding:0 2.5%" alt="Diagram: Moodle's theme settings screen, full of form fields, linked to the site's pages, which are linked to the site's own database"><figcaption>Before: a screen like this for every customer, 80 times over, each with its own database. (This one is from Moodle's 5.0 demo site, a later version than the ones I worked on.)</figcaption></figure>
 
 ## How it worked
 
