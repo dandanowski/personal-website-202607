@@ -1,3 +1,5 @@
+const crypto = require("crypto"), fs = require("fs"), path = require("path");
+
 module.exports = function (eleventyConfig) {
   // `devOnly` pages have no URL in a production build but stay in collections,
   // so without this they'd be listed on the live site with a dead link.
@@ -100,6 +102,24 @@ module.exports = function (eleventyConfig) {
       return !entry || /\bid=/.test(attrs || "") ? tag : `<h2 id="${entry.id}"${attrs || ""}>`;
     });
   });
+
+  // Browsers and the host's CDN keep stylesheets and scripts for a week, so an edited file under the same address
+  // doesn't reach people. This puts a fingerprint of the contents on the address: change the file and it's a new one.
+  // Builds only. Keep it the last transform, so it sees the finished page.
+  if (process.env.ELEVENTY_RUN_MODE === "build") {
+    const from = { css: "src/css", assets: "src/assets", lab: "src/content/lab" };
+    const prints = {};
+    const print = (url) => {
+      if (url in prints) return prints[url];
+      const [, top, rest] = url.match(/^\/([^/]+)\/(.+)$/) || [];
+      const file = from[top] && path.join(__dirname, from[top], rest);
+      return (prints[url] = file && fs.existsSync(file) ? crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 8) : "");
+    };
+    eleventyConfig.addTransform("fingerprints", function (html) {
+      if (!(this.page.outputPath || "").endsWith(".html")) return html;
+      return html.replace(/\b(href|src)="(\/[^"?#]+\.(?:css|js))"/g, (all, name, url) => (print(url) ? `${name}="${url}?v=${print(url)}"` : all));
+    });
+  }
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
