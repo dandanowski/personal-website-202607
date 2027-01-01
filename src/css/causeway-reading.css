@@ -19,6 +19,7 @@
 .entry>.toc{float:left;width:190px;margin:0 calc(var(--gutter) - 190px) 0 calc(-1*var(--gutter))}.entry>nav.toc ul{margin:0}
 .toc{position:sticky;top:28px;align-self:start;font-size:var(--font-size-small);line-height:var(--line-height-compact)}nav.toc h2{font-family:var(--font-family-body);font-size:var(--font-size-small);letter-spacing:0;line-height:var(--line-height-compact);margin:0 0 6px}
 .toc a{display:block;padding:7px 0;color:var(--color-text-muted);text-decoration:none}.toc a:hover{color:var(--color-text);text-decoration:underline}
+@media(min-width:961px){.toc a{position:relative}.toc a[aria-current]{color:var(--color-text)}.toc a[aria-current]::before{content:"";position:absolute;inset:7px auto 7px -14px;border-left:3px solid var(--color-action)}} /* only where the list stays in view. A bar as well as a colour, and a border so it survives high contrast mode */
 .part+.part{margin-top:clamp(64px,8vw,104px)}.part h2{font-size:var(--font-size-heading-md)}
 .part>p{max-width:64ch;margin-top:18px}.part>:not(p,h2)+p{margin-top:36px}.part h3{font-size:var(--font-size-heading-xs)}.part figure{margin-top:36px}
 .part img{width:100%;height:auto;border-radius:10px;box-shadow:var(--shadow-raised)}

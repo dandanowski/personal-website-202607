@@ -15,7 +15,7 @@
   <script src="/assets/js/sky.js"></script>
   <link rel="stylesheet" href="/css/causeway.css">
   <script src="/assets/js/sea.js" defer></script>
-  {% if reading_page %}<link rel="stylesheet" href="/css/causeway-reading.css">{% else %}<script src="/assets/js/contrast.js" defer></script><script src="/assets/js/causeway.js" defer></script>{% endif %}
+  {% if reading_page %}<link rel="stylesheet" href="/css/causeway-reading.css">{% else %}<script src="/assets/js/contrast.js" defer></script><script src="/assets/js/causeway.js" defer></script>{% endif %}{% if toc %}<script src="/assets/js/toc.js" defer></script>{% endif %}
   {% comment %} Counts visits, in builds only. The privacy page says what's counted and has the opt-out. {% endcomment %}
   {% if eleventy.env.runMode == "build" %}<script data-goatcounter="{{ site.goatcounter }}" async src="https://gc.zgo.at/count.js"></script>{% endif %}
 </head>

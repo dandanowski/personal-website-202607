@@ -70,6 +70,7 @@ Every page uses it. The old design's files (`base`, `case`, `post` and `lab` lay
 | `assets/js/sky.js` | Reads the live weather at the Giant's Causeway and picks a sky |
 | `assets/js/sea.js` | The sea behind the stones, on every page |
 | `assets/js/contrast.js` | Measures contrast, for the homepage panel and the style guide |
+| `assets/js/toc.js` | Marks the section you're in, in "On this page" |
 | `assets/js/style-guide.js` | Fills in the values on `/about/style-guide/` |
 | `assets/js/causeway.js` | Homepage only: falling weather, the switch to bricks |
 | `css/causeway.css` | Colour tokens per sky, and the homepage |
